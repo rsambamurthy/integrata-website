@@ -119,7 +119,7 @@ const P: Product[] = [
 ];
 
 // Pixel sizes, so pages do not jump while pictures load.
-const SIZES: Record<string, [number, number]> = {"cap-read": [1330, 625], "cap-rules": [1352, 650], "cap-check": [1380, 670], "cap-books": [1380, 365], "designstudio-1": [1800, 1125], "designstudio-2": [1400, 875], "designstudio-3": [1400, 875], "designstudio-c": [1095, 840], "quayly-1": [1800, 1125], "quayly-2": [1400, 875], "quayly-3": [1400, 875], "quayly-c": [1100, 844], "smartappt-1": [1800, 1125], "smartappt-2": [1400, 875], "smartappt-3": [780, 1300], "smartappt-c": [780, 600], "smarterp-1": [1800, 1125], "smarterp-2": [1400, 875], "smarterp-3": [1400, 875], "smarterp-c": [870, 668], "statutra-1": [1800, 1125], "statutra-2": [1400, 875], "statutra-3": [1400, 875], "statutra-c": [1100, 795], "vendorgate-1": [1800, 1125], "vendorgate-2": [1400, 875], "vendorgate-3": [1400, 875], "vendorgate-c": [1100, 732]};
+const SIZES: Record<string, [number, number]> = {"cap-agents": [1202, 648], "cap-advice": [1380, 687], "cap-read": [1330, 625], "designstudio-1": [1800, 1125], "designstudio-2": [1400, 875], "designstudio-3": [1400, 875], "designstudio-c": [1095, 840], "quayly-1": [1800, 1125], "quayly-2": [1400, 875], "quayly-3": [1400, 875], "quayly-c": [1100, 844], "smartappt-1": [1800, 1125], "smartappt-2": [1400, 875], "smartappt-3": [780, 1300], "smartappt-c": [780, 600], "smarterp-1": [1800, 1125], "smarterp-2": [1400, 875], "smarterp-3": [1400, 875], "smarterp-c": [870, 668], "statutra-1": [1800, 1125], "statutra-2": [1400, 875], "statutra-3": [1400, 875], "statutra-c": [1100, 795], "vendorgate-1": [1800, 1125], "vendorgate-2": [1400, 875], "vendorgate-3": [1400, 875], "vendorgate-c": [1100, 732]};
 const TICK = `<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
 const LI = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>`;
 const ticks = (xs: string[]) => `<ul class="ticks">${xs.map((x) => `<li>${TICK}<span>${x}</span></li>`).join("")}</ul>`;
@@ -151,7 +151,7 @@ header{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid v
 .close img{width:100%;height:auto;border-radius:6px;box-shadow:10px 10px 0 #2f3974}.close figcaption{color:#ccd3f0;font-size:14px;margin-top:20px}
 .sky{background:var(--sky)}
 .open{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(40px,6vw,88px);align-items:center}.open .acts{margin-top:32px}
-.flow h2{font-size:18px;letter-spacing:0;line-height:1.4;margin-bottom:22px;color:#ccd3f0;font-weight:600}.flow li{position:relative;padding:0 0 22px 40px}.flow li:last-child{padding-bottom:0}.flow li::before{content:"";box-sizing:border-box;position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid var(--red)}.flow li:not(:last-child)::after{content:"";position:absolute;left:8px;top:28px;bottom:0;width:2px;background:#56609c}.flow b{display:block;font-size:20px;line-height:1.35}.flow span{color:#ccd3f0;font-size:16px}
+.asks h2{font-size:18px;letter-spacing:0;line-height:1.4;margin-bottom:10px;color:#ccd3f0;font-weight:600}.asks a{display:block;padding:15px 0;border-top:1px solid #46508a;text-decoration:none}.asks b{display:block;font-size:19px;line-height:1.35}.asks span{display:block;color:#ccd3f0;font-size:16px;line-height:1.45;margin-top:3px}.asks a:hover b{text-decoration:underline;text-underline-offset:5px}
 .facts{background:var(--deep);color:#fff;padding-block:30px}.facts dl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 48px}.facts dt{color:#aeb7dc;font-size:15px}.facts dd{font-weight:600;line-height:1.45;margin-top:3px}
 .cap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(52px,7vw,88px)}.cap h3,.more h3{font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em}.cap p,.more p{color:var(--mute);margin-top:12px}.cap .ticks{margin-top:18px}.seen{font-size:16px}.seen a{font-weight:700;color:var(--ink);text-underline-offset:4px}
 .pic{background:var(--sky);border-radius:8px;padding:22px 0 0 22px;overflow:hidden}.pic img{width:100%;height:auto;border-radius:6px 0 0 0}
@@ -162,7 +162,7 @@ header{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid v
 .lead h1{max-width:820px}.lead .acts{margin:28px 0 48px}.shot img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}.shot figcaption{font-weight:600;margin-top:14px}.hero .shot img{border:0}.hero .shot figcaption{color:#ccd3f0}.hero:has(.shot){padding-bottom:48px}
 .inside{padding-top:0}.two-up{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;align-items:start}.tall img{max-width:340px;margin-inline:auto}.tall picture{display:block;background:var(--sky);border-radius:8px;padding:28px 28px 0;overflow:hidden;height:0;padding-bottom:62.5%}.tall figcaption{margin-top:14px}.note{color:var(--mute);font-size:15px;margin-top:28px}
 .who{font-weight:700;color:#ccd3f0;margin-bottom:14px}
-.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 48px;margin-top:44px}.feats>div{border-top:2px solid var(--ink);padding-top:16px}.feats ul{margin-top:12px;display:grid;gap:9px;color:var(--mute);font-size:16px}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 48px;margin-top:44px}.feats>div{border-top:2px solid var(--ink);padding-top:16px}.feats p{margin-top:10px;color:var(--mute)}.feats .seen{font-size:15px}.feats ul{margin-top:12px;display:grid;gap:9px;color:var(--mute);font-size:16px}
 .ppl{margin-top:48px}.ppl article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px 64px;border-top:2px solid var(--ink);padding:28px 0 56px}.ppl h3{font-size:26px}.ppl .role{color:var(--mute);font-weight:600;margin-top:6px}.ppl .line{font-weight:700;line-height:1.4;margin:16px 0 8px}.ppl .link svg{width:20px;margin-right:8px;color:#0a66c2}.bio{display:grid;gap:16px;align-content:start}
 footer{padding:52px 0 40px;font-size:15px;color:var(--mute)}footer .w{display:grid;grid-template-columns:1.5fr 2fr 1fr;gap:36px}footer a{text-decoration:none;display:inline-block;padding:5px 0}footer a:hover{text-decoration:underline}footer .two{columns:2}footer .logo img{margin-bottom:14px}.legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px}
 .menu{position:relative}.menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:5px;font-weight:600;padding-block:10px}.menu summary::-webkit-details-marker{display:none}.menu summary svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.menu[open] summary svg{transform:rotate(180deg)}
@@ -189,52 +189,61 @@ const shell = (path: string, title: string, desc: string, body: string, trial = 
 <footer><div class="w"><div class="logo"><img src="/logo.png" width="355" height="96" alt="Integrata"><p>Business software for India, Hong Kong and the GCC. Made in Chennai.</p></div><ul class="two">${P.map((p) => `<li><a href="/${p.slug}">${p.name}</a></li>`).join("")}</ul><ul><li><a href="/company">Company</a></li><li><a href="mailto:${MAIL}">${MAIL}</a></li></ul><p class="legal">© ${YEAR} Integratatech.ai Pvt Ltd. Product screens show sample data.</p></div></footer>
 ${MENU_JS}</body></html>`;
 
-// What we can do, shown on the home page. `in` lists the products that prove it; `img` is a close-up in /img.
-type Cap = { title: string; text: string; points: string[]; in: string[]; img?: string; alt?: string };
-const CAPS: Cap[] = [
+// Home page. `in` lists the products that prove a claim; `img` is a close-up in /img. Claim only what those products do.
+type Cap = { title: string; text: string; points?: string[]; in: string[]; img?: string; alt?: string };
+const AI: Cap[] = [
   {
-    title: "We put the rulebook into the software",
-    text: "Company law, GST and export rules decide what has to be done and by when. We build those rules in, so the software works out the due dates, fills the forms and points out what is missing.",
-    points: ["Companies Act filings and meetings", "GST returns, including exports", "VAT and commercial registration checks for the GCC"],
-    in: ["statutra", "smarterp", "vendorgate"], img: "cap-rules", alt: "Annual return form in Statutra, with 36 of 37 fields filled from records",
-  },
-  {
-    title: "AI reads the documents for you",
-    text: "Certificates, bills, quotations and scans arrive in every format. Our software reads them, puts the details where they belong, and shows your team what to confirm.",
-    points: ["Email, PDF, Excel and scanned pages", "Your team confirms what it read", "Questions answered in plain language"],
+    title: "It reads what lands in your inbox",
+    text: "Quotations, certificates, bills, challans and financial statements arrive in every format. AI reads them, puts each detail where it belongs, and shows your team what to confirm.",
+    points: ["Emails, PDFs, Excel sheets and scanned pages", "English and Arabic documents", "An enquiry email becomes a draft request, ready to send out"],
     in: ["quayly", "vendorgate", "smarterp", "statutra"], img: "cap-read", alt: "Freight quotes in Quayly, read by AI from agents' emails",
   },
   {
-    title: "Checks and approvals you can trust",
-    text: "Details are checked against official records first, then go to the right people for approval. You can always see who did what, and when.",
-    points: ["GSTIN, PAN, bank, company and sanctions checks", "Approval in one or several levels", "A full record of every change"],
-    in: ["vendorgate", "statutra"], img: "cap-check", alt: "Supplier record in VendorGate, with its risk, approval and re-check dates",
+    title: "Agents that finish a whole job",
+    text: "Some work takes many steps. Give an agent the goal, and it tries changes, checks each one against the rules, and brings you the result. Nothing changes until you accept it.",
+    points: ["Lays out a house to fit the plot and your brief", "Finds and fixes what breaks the rules", "Shows several options to compare"],
+    in: ["designstudio"], img: "cap-agents", alt: "Design Studio agents: lay out the rooms, give me options, meet the brief, fix the issues, fit my budget",
   },
   {
-    title: "Proper accounts, not just totals",
-    text: "Where money is involved, we build real double-entry books, so every bill, receipt and expense ends up in reports your auditor will recognise.",
-    points: ["Ledgers, trial balance and balance sheet", "Stock, fixed assets and depreciation", "Online collections with automatic receipts"],
-    in: ["smarterp", "smartappt"], img: "cap-books", alt: "GSTR-1 in SmartERP, worked out from sales invoices",
+    title: "Advice learned from your own history",
+    text: "Your past work holds good answers. Our software learns from it and suggests the next move, with the reason behind it.",
+    points: ["The margin with the best expected profit", "Which freight agents to ask, and when they will reply", "Shipments that may run late"],
+    in: ["quayly"], img: "cap-advice", alt: "Quayly advises a 10% margin, with the chance of winning and the expected profit",
   },
   {
-    title: "Connected to what you already run",
-    text: "New software should not mean typing things twice. Ours passes work to and from the systems you have.",
-    points: ["SAP, Microsoft Dynamics and Oracle EBS", "Razorpay for payments", "Your own mailbox, and APIs for other systems"],
-    in: ["vendorgate", "quayly", "smartappt"],
+    title: "Answers in plain language",
+    text: "Ask as you would ask a colleague. The assistant looks it up in your own records and answers in seconds, so nobody has to build a report.",
+    points: ["Sales, dues, stock, GST and profit", "Suppliers, documents and approvals", "Flats, collections and expenses"],
+    in: ["smarterp", "vendorgate", "smartappt"],
   },
   {
-    title: "Security and privacy from the start",
-    text: "We handle bank details, tax numbers and company records, so protection is part of the design.",
-    points: ["Each customer's data kept separate", "Two-factor sign-in and role-based access", "DPDP Act consent, export and erasure", "Our cloud, or your own servers"],
-    in: ["vendorgate", "statutra", "smarterp"],
+    title: "First drafts, ready to edit",
+    text: "AI writes the first version from the facts on record. Your team corrects it and decides what goes out.",
+    points: ["Board minutes and resolutions", "A summary for the approver, with questions to ask", "A clear to-do list for a supplier who must fix something"],
+    in: ["statutra", "vendorgate"],
   },
 ];
-const FLOW: [string, string][] = [
-  ["Read", "AI takes the details from the document"],
-  ["Checked", "Against the rules and official records"],
-  ["Approved", "By the people you choose"],
-  ["Recorded", "In your books and the change log"],
-  ["Passed on", "To your ERP, the government portal or your customer"],
+const TRUST: [string, string][] = [
+  ["Your people decide", "AI prepares the work. It does not approve a supplier, file a form or make a payment. A person takes that step."],
+  ["Answers come from your records", "Our assistants look figures up in your own data and are built not to guess. In SmartERP, the assistant can only read, never change anything."],
+  ["AI sees only what it needs", "In VendorGate reviews and Statutra minutes, names and numbers can be swapped for codes before any text goes to the AI."],
+  ["You can switch it off", "VendorGate and Statutra let you turn AI off for your workspace. The rules and checks carry on without it."],
+];
+const BASE: Cap[] = [
+  { title: "Rules built in", text: "Companies Act dates, GST returns and export rules are part of the software, so AI works inside them.", in: ["statutra", "smarterp"] },
+  { title: "Checks against official records", text: "GSTIN, PAN, bank, company and sanctions checks run before anyone approves.", in: ["vendorgate"] },
+  { title: "Approvals and history", text: "Work goes to the right people, and every change is recorded with who and when.", in: ["vendorgate", "statutra"] },
+  { title: "Proper accounts", text: "Double-entry books, from ledger to balance sheet, that your auditor will recognise.", in: ["smarterp", "smartappt"] },
+  { title: "Connections", text: "Works with SAP, Microsoft Dynamics, Oracle EBS, Razorpay and your own mailbox.", in: ["vendorgate", "quayly", "smartappt"] },
+  { title: "Security and privacy", text: "Each customer's data is kept separate. VendorGate and SmartERP can also run on your own servers.", in: ["vendorgate", "smarterp"] },
+];
+// Things people ask for, and what the product does about it.
+const ASKS: [ask: string, does: string, slug: string][] = [
+  ["Who owes us more than ₹1 lakh?", "SmartERP answers from your books", "smarterp"],
+  ["Compare these four freight quotes", "Quayly reads the emails and lines up every charge", "quayly"],
+  ["Is this supplier ready to approve?", "VendorGate sums up what to check first", "vendorgate"],
+  ["Draft the minutes of this meeting", "Statutra writes them from the meeting record", "statutra"],
+  ["Make the second bedroom wider", "Design Studio changes the plan and checks it", "designstudio"],
 ];
 const FACTS: [string, string][] = [
   ["Where we work", "India, Hong Kong and the GCC"],
@@ -242,13 +251,15 @@ const FACTS: [string, string][] = [
   ["Who is behind it", "Two founders with more than 60 years of experience between them"],
 ];
 const seen = (c: Cap) => { const a = c.in.map((x) => `<a href="/${x}">${P.find((p) => p.slug === x)!.name}</a>`); return `<p class="seen">See it in ${a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a.at(-1) : a[0]}</p>`; };
-const capText = (c: Cap) => `<div><h3>${c.title}</h3><p>${c.text}</p>${ticks(c.points)}${seen(c)}</div>`;
+const capText = (c: Cap) => `<div><h3>${c.title}</h3><p>${c.text}</p>${c.points ? ticks(c.points) : ""}${seen(c)}</div>`;
 
-const home = () => shell("/", "Integrata: software for work that runs on rules", "Integrata builds business software with compliance rules, AI document reading, approvals and accounting built in, for companies in India, Hong Kong and the GCC.", `
-<section class="hero"><div class="w open"><div><h1>Software for work that runs on rules</h1><p class="intro">Filings, supplier checks, quotations, tax and accounts all follow rules, and mistakes are costly. We build software that knows those rules, lets AI do the reading, and leaves the decisions to your people.</p><div class="acts"><a class="btn" href="#capabilities">See what we can do</a><a class="link" href="mailto:${MAIL}">Talk to us</a></div></div>
-<div class="flow"><h2>How work moves through our software</h2><ol>${FLOW.map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join("")}</ol></div></div></section>
+const home = () => shell("/", "Integrata: AI that knows the rules of your work", "Integrata builds business software with AI at its centre. It reads documents, answers questions, drafts and runs whole jobs within your rules. For India, Hong Kong and the GCC.", `
+<section class="hero"><div class="w open"><div><h1>AI that knows the rules of your work</h1><p class="intro">We build business software with AI at its centre. It reads your documents, answers your questions, writes first drafts and works through whole jobs, all within the rules you have to follow. Your people make the final call.</p><div class="acts"><a class="btn" href="#ai">See what our AI does</a><a class="link" href="mailto:${MAIL}">Talk to us</a></div></div>
+<div class="asks"><h2>Things you can ask it to do</h2><ul>${ASKS.map(([a, d, slug]) => `<li><a href="/${slug}"><b>“${a}”</b><span>${d}</span></a></li>`).join("")}</ul></div></div></section>
 <section class="facts" aria-label="About Integrata"><div class="w"><dl>${FACTS.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl></div></section>
-<section id="capabilities"><div class="w"><h2>What we can do</h2><p class="intro">Six strengths behind our products. Each one is working today in products you can try.</p>${CAPS.filter((c) => c.img).map((c) => `<article class="cap">${capText(c)}<div class="pic"><img src="/img/${c.img}.webp" ${size(c.img!)} alt="${c.alt}" loading="lazy"></div></article>`).join("")}<div class="more">${CAPS.filter((c) => !c.img).map(capText).join("")}</div><p class="note">Real screens with sample data. The companies and people shown are made up.</p></div></section>
+<section id="ai"><div class="w"><h2>What our AI does</h2><p class="intro">Five kinds of work it takes on, and the products where you can try each one.</p>${AI.filter((c) => c.img).map((c) => `<article class="cap">${capText(c)}<div class="pic"><img src="/img/${c.img}.webp" ${size(c.img!)} alt="${c.alt}" loading="lazy"></div></article>`).join("")}<div class="more">${AI.filter((c) => !c.img).map(capText).join("")}</div><p class="note">Real screens with sample data. The companies and people shown are made up.</p></div></section>
+<section class="sky"><div class="w"><h2>AI you stay in charge of</h2><div class="rules">${TRUST.map(([t, d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join("")}</div></div></section>
+<section><div class="w"><h2>The solid software underneath</h2><p class="intro">AI is only useful when the system around it is sound. These are the parts it stands on.</p><div class="feats">${BASE.map(capText).join("")}</div></div></section>
 <section class="hero" id="products"><div class="w"><h2>Our products</h2><p class="intro">Choose what you do, and see what we take off your desk.</p>
 <div class="pick"><div class="tabs" role="tablist" aria-label="What you do">${P.map((p, i) => `<button role="tab" id="t-${p.slug}" aria-controls="p-${p.slug}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${p.tab}</button>`).join("")}</div>
 <div>${P.map((p, i) => `<div class="pane" role="tabpanel" id="p-${p.slug}" aria-labelledby="t-${p.slug}"${i ? " hidden" : ""}><div><p class="nm">${p.name}</p><h3>${p.line}</h3>${ticks(p.points)}<div class="acts">${tryIt(p.trial)}<a class="link" href="/${p.slug}">See ${p.name}</a></div></div>${close(p)}</div>`).join("")}</div></div></div></section>
