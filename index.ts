@@ -331,7 +331,7 @@ const product = (p: Product) => shell(`/${p.slug}`, `${p.name}: ${p.line} | Inte
 type Person = { name: string; key: string; role: string; line: string; bio: string[]; li: string };
 const TEAM: Person[] = [
   {
-    name: "Sambamurthy", key: "SAMBAMURTHY", role: "Co-founder", line: "Managed lending and insurance solutions, and business technology at a finance company",
+    name: "Sambamurthy", key: "SAMBAMURTHY", role: "Co-founder", line: "Managed lending and insurance solutions, and business technology in multiple NBFCs",
     bio: [
       "Sambamurthy leads product strategy and design at Integrata, from compliance and accounting requirements through to implementation. He brings more than 35 years of work experience, most of it in software for banks, lenders and insurers.",
       "His career covers both sides of financial technology. As a supplier, he worked in product engineering at Polaris, headed banking delivery and the insurance practice at 3i Infotech, and was Vice President of Software Services at Raqmiyat in Dubai. As a customer, he managed innovation and business technology at Bahrain Commercial Facilities Company, gaining first-hand insight into how business systems perform long after delivery.",
