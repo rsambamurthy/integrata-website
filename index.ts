@@ -269,7 +269,9 @@ if (Bun.env.EXPORT_DIR) {
     if (f) return new Response(f[0], { headers: { "content-type": f[1], "cache-control": "public, max-age=86400", ...SEC } });
     const page = PAGES[path];
     if (!page) return Response.redirect("/", 302);
-    return new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300", ...SEC } });
+    // Browsers ask for the page every time, so every page shows an update at once; unchanged pages answer 304.
+    const etag = `"${Bun.hash(page).toString(36)}"`, headers = { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", etag, ...SEC };
+    return (req.headers.get("if-none-match") || "").includes(etag) ? new Response(null, { status: 304, headers }) : new Response(page, { headers });
   },
 });
 }
