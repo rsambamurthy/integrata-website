@@ -18,158 +18,158 @@ type Product = {
 
 const P: Product[] = [
   {
-    slug: "statutra", name: "Statutra", tab: "CS or CA firm",
-    who: "For company secretary and chartered accountant firms",
-    line: "Every client’s due dates, meetings and filings in one place",
-    lead: "Statutra works out what each client company owes under the Companies Act, takes every filing from draft to MCA approval, and keeps the meetings, minutes and registers behind it.",
-    shots: ["The compliance calendar, with the next filings for every client", "A board meeting, from agenda to signed minutes", "MGT-7 form data, filled from your own records"],
-    points: ["Due dates worked out from each client’s own facts", "A second person checks every filing before it goes", "AOC-4 XBRL document generated from your data"],
+    slug: "statutra", name: "Statutra", tab: "CS and CA firms",
+    who: "For company secretaries and chartered accountancy firms",
+    line: "Secretarial compliance, filings and meetings on one platform",
+    lead: "Statutra determines each client company’s obligations under the Companies Act, manages every filing from draft to MCA approval, and maintains the related meetings, minutes and statutory registers.",
+    shots: ["Compliance calendar across all client companies", "Board meeting, from agenda to signed minutes", "MGT-7 data, prepared from company records"],
+    points: ["Due dates calculated from each client’s profile", "Independent review before every filing", "AOC-4 XBRL documents generated from your data"],
     ai: [
-      ["Reads company documents", "Master data, incorporation certificates, challans, past annual returns and audited financials. Your team checks the details instead of typing them."],
-      ["Checks a draft form", "Upload the draft MCA form before it is filed. AI reads it, and Statutra points out where it differs from the client’s records."],
-      ["Drafts minutes and resolutions", "Written from the meeting record and your notes, then checked so that resolutions stay word for word."],
-      ["Finds filings in meeting papers", "AI reads board and general meeting papers and picks out the filings that follow from them."],
-      ["Reads the notes to accounts", "Proposes the values for the AOC-4 XBRL document, for you to review and apply."],
-      ["Answers “how do I” questions", "The help assistant answers from the Statutra manual and shows you where to look."],
+      ["Company document extraction", "Reads master data, incorporation certificates, challans, annual returns and audited financials, so your team verifies details instead of entering them."],
+      ["Draft form verification", "Reads the draft MCA form before filing and highlights differences from the client’s records."],
+      ["Minutes and resolutions", "Prepares drafts from the meeting record and your notes, with checks that resolutions remain word for word."],
+      ["Filing identification", "Reviews board and general meeting papers and identifies the filings that arise from them."],
+      ["Notes to accounts", "Proposes values for the AOC-4 XBRL document for your review and approval."],
+      ["User assistance", "Answers questions on using Statutra, with references to the relevant section of the manual."],
     ],
-    control: "A company secretary reviews every draft before it is saved. In meeting drafts, names and company numbers are replaced with codes before the text goes to the AI. You can turn AI off for your firm.",
+    control: "A company secretary reviews every draft before it is saved. In meeting drafts, names and company numbers are replaced with codes before text is sent to the AI. AI can be disabled for your firm.",
     groups: [
-      ["Calendar", ["AOC-4, MGT-7, DPT-3, MSME-1, board meetings and AGM", "Event filings such as DIR-12, and late-fee estimates", "GST, income-tax and TDS dates, if you switch them on"]],
-      ["Filings", ["Prepare, review, client approval, file, MCA approval", "Whoever drafts a filing cannot approve it", "Chrome extension that fills the MCA portal from your data"]],
-      ["Meetings", ["Agenda, notice, attendance, outcomes and signed minutes", "Checks on notice, quorum and the gap between meetings", "Resolutions put their own filings on the calendar"]],
-      ["Registers", ["Six statutory registers built from your client records", "Print or export to Excel", "Warnings when shareholdings don’t add up"]],
-      ["Rule changes", ["Updates on new rules, checked by Integrata", "See which of your clients each one affects", "Email to the firm when one is published"]],
-      ["Your practice", ["Roles for partners, executives and clients", "Client approvals, document requests and billing", "Two-factor sign-in and a full audit log"]],
+      ["Compliance calendar", ["AOC-4, MGT-7, DPT-3, MSME-1, board meetings and AGM", "Event-based filings such as DIR-12, with late-fee estimates", "Optional GST, income-tax and TDS due dates"]],
+      ["Filings", ["Workflow from preparation to MCA approval", "Separation of preparer and approver", "Chrome extension to populate the MCA portal"]],
+      ["Meetings", ["Agenda, notice, attendance, outcomes and signed minutes", "Checks on notice period, quorum and meeting intervals", "Resolutions linked to the resulting filings"]],
+      ["Statutory registers", ["Six registers generated from client records", "Print and Excel export", "Alerts for shareholding discrepancies"]],
+      ["Regulatory updates", ["Rule changes reviewed by Integrata", "Affected clients identified for each update", "Email notification on publication"]],
+      ["Practice management", ["Roles for partners, executives and clients", "Client approvals, document requests and billing", "Two-factor authentication and audit log"]],
     ],
     app: "https://statutra.integratatech.ai", trial: "https://statutra.integratatech.ai/signup",
   },
   {
-    slug: "vendorgate", name: "VendorGate", tab: "Procurement team",
-    who: "For procurement, finance and master-data teams",
-    line: "From supplier invite to paid invoice, verified at every step",
-    lead: "Suppliers fill in their own profile and upload their documents. VendorGate checks them against government registries before your approvers see them, then passes approved suppliers to your ERP.",
-    shots: ["Every supplier and where each one stands", "How long onboarding takes, and where it slows down", "One approved supplier, with risk and re-check dates"],
-    points: ["Suppliers enter their own details, once", "GSTIN, PAN, bank and sanctions checked automatically", "Approved suppliers go to SAP, Dynamics or Oracle EBS"],
+    slug: "vendorgate", name: "VendorGate", tab: "Procurement teams",
+    who: "For procurement, finance and master data teams",
+    line: "Supplier onboarding and verification, from invitation to invoice",
+    lead: "Suppliers complete their own profile and submit their documents. VendorGate verifies the details against government registries, routes them for approval, and transfers approved suppliers to your ERP.",
+    shots: ["Supplier register with current status", "Onboarding performance and turnaround", "Supplier record with risk and re-verification dates"],
+    points: ["Self-service supplier registration", "Automated GSTIN, PAN, bank and sanctions checks", "Integration with SAP, Dynamics and Oracle EBS"],
     ai: [
-      ["Reads supplier documents", "GST certificates, PAN cards, cancelled cheques, trade licences and VAT certificates, in English and Arabic."],
-      ["Spots what doesn’t match", "When a document disagrees with what the supplier typed, your reviewers see it."],
-      ["Prepares the approver", "A short summary, a recommendation and the questions to ask the supplier, before anyone opens the full file."],
-      ["Answers questions about suppliers", "Ask VendorGate in plain language, such as “which suppliers have a certificate expiring in 90 days?”"],
-      ["Guides the supplier", "Your send-back remarks become a clear to-do list, linked to the right part of the form."],
-      ["Reads contracts", "Picks out dates, notice periods, value and renewal terms, and shows where each one was found."],
+      ["Supplier document extraction", "Reads GST certificates, PAN cards, cancelled cheques, trade licences and VAT certificates, in English and Arabic."],
+      ["Discrepancy detection", "Alerts reviewers when a document differs from the information the supplier entered."],
+      ["Approval summaries", "Provides approvers with a summary, a recommendation and suggested questions for the supplier."],
+      ["Natural-language queries", "Answers questions such as “Which suppliers have a certificate expiring in 90 days?”"],
+      ["Supplier guidance", "Converts reviewer remarks into a clear list of corrections, linked to the relevant section of the form."],
+      ["Contract analysis", "Identifies dates, notice periods, value and renewal terms, with a reference to the source text."],
     ],
-    control: "Approvers always decide. In reviews, supplier guides and contracts, names and numbers are replaced with codes before the text goes to the AI. AI stays off until you turn it on for your workspace.",
+    control: "Approval decisions always rest with your team. In reviews, supplier guidance and contracts, names and numbers are replaced with codes before text is sent to the AI. AI remains off until you enable it for your workspace.",
     groups: [
-      ["Onboarding", ["Invite, supplier self-service profile, multi-level approval", "Forms, documents and workflow you can configure", "Suppliers sign in with a one-time code, no password"]],
-      ["Verification", ["India: GSTIN, PAN, bank, MCA company and Udyam", "GCC: commercial registration, VAT and IBAN", "Sanctions and politically exposed person screening"]],
-      ["Contracts", ["Dates, notice periods and obligations tracked", "A nightly check for what needs a decision", "Use, dismiss or snooze each suggestion"]],
-      ["Supplier records", ["Key changes go back for approval", "Document expiry tracking and re-verification", "Block and unblock with reasons"]],
-      ["Orders and invoices", ["Purchase orders from Oracle EBS", "Suppliers accept orders and submit invoices", "Shared mailbox between buyer and supplier"]],
-      ["Security and privacy", ["Two-factor sign-in, with PAN and bank numbers encrypted", "DPDP Act notices, consent, export and erasure", "Screens in English and Arabic"]],
+      ["Onboarding", ["Invitation, self-service profile and multi-level approval", "Configurable forms, documents and workflow", "Supplier access by one-time code"]],
+      ["Verification", ["India: GSTIN, PAN, bank, MCA and Udyam", "GCC: commercial registration, VAT and IBAN", "Sanctions and politically exposed person screening"]],
+      ["Contract management", ["Dates, notice periods and obligations", "Nightly review of contracts that need a decision", "Suggestions to act on, dismiss or defer"]],
+      ["Supplier records", ["Re-approval of critical changes", "Document expiry monitoring and re-verification", "Blocking and reinstatement with recorded reasons"]],
+      ["Orders and invoices", ["Purchase orders from Oracle EBS", "Order acceptance and invoice submission by suppliers", "Shared mailbox for buyers and suppliers"]],
+      ["Security and privacy", ["Two-factor authentication, with PAN and bank data encrypted", "DPDP Act notices, consent, export and erasure", "English and Arabic interface"]],
     ],
     app: "https://vendorgate.integratatech.ai", trial: "https://vendorgate.integratatech.ai/signup",
   },
   {
-    slug: "quayly", name: "Quayly", tab: "Freight forwarder",
+    slug: "quayly", name: "Quayly", tab: "Freight forwarders",
     who: "For freight forwarders and C&amp;F agents",
-    line: "Ask many agents, compare like for like, quote your customer",
-    lead: "Send one request to all your partner agents by email. Quayly reads their replies, lines up the charges so you can compare them fairly, and turns the best one into a quotation with your margin.",
-    shots: ["Agent quotes, compared charge by charge", "What each agent quoted, read from their emails", "The customer quotation, with your margin added"],
-    points: ["One request goes to every agent by email", "AI reads replies in email, PDF, Excel or scans", "Customer quotation with your margin added"],
+    line: "Freight rate procurement, comparison and customer quotations",
+    lead: "Quayly sends one rate request to all your partner agents, reads their replies, and presents the charges on a comparable basis. The selected offer becomes a customer quotation with your margin applied.",
+    shots: ["Agent quotations compared by charge", "Agent quotations extracted from email", "Customer quotation with margin applied"],
+    points: ["One rate request to all partner agents", "Replies read from email, PDF, Excel and scans", "Customer quotations with your margin applied"],
     ai: [
-      ["Sorts your inbox", "Tells rate requests, agent replies and other mail apart, and turns an enquiry into a draft request."],
-      ["Reads every quotation", "From email text, PDF, Excel or scans, with every charge placed under the right heading."],
-      ["Advises your margin", "Learns from the quotes you won and lost, and suggests the margin with the best expected profit."],
-      ["Picks and chases agents", "Ranks agents for the route, forecasts when each will reply, and knows when to send a reminder."],
-      ["Warns of delays", "Spots shipments that may run late, so you can tell the customer before they ask."],
-      ["Checks agents’ invoices", "Reads the invoice and compares it with what was quoted and booked, before you pay."],
+      ["Email classification", "Identifies rate requests, agent replies and other correspondence, and prepares a draft request from each enquiry."],
+      ["Quotation extraction", "Reads email text, PDF, Excel and scanned quotations, and assigns every charge to a standard heading."],
+      ["Margin recommendation", "Learns from quotations won and lost to recommend the margin with the best expected profit."],
+      ["Agent selection and follow-up", "Ranks agents by route, forecasts response times and indicates when a reminder is due."],
+      ["Delay prediction", "Identifies shipments at risk of delay, so customers can be informed in advance."],
+      ["Invoice verification", "Compares agent invoices with quoted and booked costs before payment."],
     ],
-    control: "You choose the agent, set the margin and send the quotation. Each reading shows how sure the AI is, so you know what to check.",
+    control: "Your team selects the agent, sets the margin and issues the quotation. Each extraction carries a confidence level to guide your review.",
     groups: [
-      ["Ask for rates", ["One RFQ to many partner agents", "Goes out from your own mailbox", "Agents just reply by email, with nothing to install"]],
-      ["Compare", ["AI reads email text, PDF, Excel and scanned quotes", "Charges lined up by leg, basis and currency", "Your stored rate cards alongside"]],
-      ["Quote", ["Add your margin and send a PDF quotation", "Sea and air, with customs and trucking", "Quote for your own partner agents too"]],
-      ["After the quote", ["Jobs and consolidations", "Shipment tracking", "Customer portal for new requests"]],
-      ["Connect", ["Purchase orders from customers on VendorGate", "Your own mailbox for sending and receiving", "API for your other systems"]],
-      ["Control", ["Roles and permissions", "Two-factor sign-in", "Each company’s data kept separate"]],
+      ["Rate requests", ["One RFQ to multiple partner agents", "Sent from your own mailbox", "Agents reply by email, with no installation"]],
+      ["Comparison", ["Extraction from email, PDF, Excel and scans", "Charges aligned by leg, basis and currency", "Comparison with your stored rate cards"]],
+      ["Quotations", ["PDF quotations with your margin applied", "Sea and air freight, customs and trucking", "Quotations for partner agents"]],
+      ["Operations", ["Jobs and consolidations", "Shipment tracking", "Customer portal for new requests"]],
+      ["Integration", ["Customer purchase orders from VendorGate", "Connection to your own mailbox", "API for other business systems"]],
+      ["Administration", ["Roles and permissions", "Two-factor authentication", "Separate data for each company"]],
     ],
     app: "https://quayly.integratatech.ai", trial: "https://quayly.integratatech.ai/?signup",
   },
   {
-    slug: "smartappt", name: "SmartAppt", tab: "Apartment association",
-    who: "For apartment owners’ associations and committees",
-    line: "Collect dues, track every expense and keep proper books",
-    lead: "Residents pay online, get receipts, pre-approve visitors and raise tickets from their phone. The committee keeps proper accounts, and everyone can see where the money goes.",
-    shots: ["Bills for every flat, and who has paid", "Every expense, open to all residents", "A resident’s bills on the phone"],
-    points: ["Dues paid online, with automatic receipts", "Every expense approved and visible to residents", "Balance sheet ready for the AGM"],
+    slug: "smartappt", name: "SmartAppt", tab: "Apartment associations",
+    who: "For apartment owners’ associations and management committees",
+    line: "Dues, expenses and accounts for residential communities",
+    lead: "Residents pay online, receive receipts, pre-approve visitors and raise service requests from their phone. The committee maintains complete accounts, with full transparency on how funds are used.",
+    shots: ["Maintenance bills and payment status by flat", "Expense register, visible to all residents", "Resident billing on mobile"],
+    points: ["Online collections with automatic receipts", "Approved expenses, visible to all residents", "Financial statements ready for the AGM"],
     ai: [
-      ["Answers residents", "“How much do I owe?” or “Was my payment recorded?”, answered from the resident’s own account."],
-      ["Answers the committee", "Collections, overdue flats, open tickets and ledger balances, without opening a report."],
-      ["Speak or type", "Residents can ask aloud and hear the answer."],
-      ["Gets small jobs ready", "Raise a ticket, pre-approve a visitor or report a UPI payment by asking. You confirm before it is saved."],
-      ["Explains the terms", "What a charge means, how something works, and where to find it in the app."],
-      ["Shows only what you may see", "A resident sees their own account. The committee sees what its role allows."],
+      ["Resident assistant", "Answers questions on dues, payments and receipts from the resident’s own account."],
+      ["Committee assistant", "Reports on collections, overdue flats, open tickets and ledger balances on request."],
+      ["Voice support", "Residents can ask questions aloud and hear the response."],
+      ["Guided requests", "Prepares tickets, visitor approvals and UPI payment reports for confirmation by the user."],
+      ["Explanations", "Explains charges, procedures and terms, and directs users to the relevant screen."],
+      ["Role-based access", "Residents see their own account. Committee members see the information their role permits."],
     ],
-    control: "The assistant takes amounts from your books and is built not to make them up. Nothing is saved until the person confirms it.",
+    control: "Amounts are taken from your books, and the assistant is designed not to generate figures of its own. Nothing is saved until the user confirms it.",
     groups: [
-      ["Dues", ["Fixed or per sq.ft maintenance charges", "Online payment through Razorpay", "Automatic receipts and late penalties"]],
-      ["Expenses", ["Approval before money is spent", "Budgets and recurring expenses", "Transparency page for residents"]],
-      ["Accounts", ["Double-entry books with a ledger for each flat", "Income and expenditure, and balance sheet", "Reports for the AGM"]],
-      ["Community", ["Announcements and circulars", "By-laws, minutes and contracts in one place", "Maintenance tickets with status"]],
-      ["Gate", ["Residents pre-approve visitors", "Quick check-in for gate staff", "Visitor log for the committee"]],
-      ["Access", ["Sign in with phone number and PIN", "Roles for committee, residents and gate staff", "Each association’s data kept separate"]],
+      ["Maintenance dues", ["Fixed or area-based maintenance charges", "Online payment through Razorpay", "Automatic receipts and late-payment penalties"]],
+      ["Expense control", ["Approval before expenditure", "Budgets and recurring expenses", "Transparency page for residents"]],
+      ["Accounting", ["Double-entry accounts with a ledger for each flat", "Income and expenditure, and balance sheet", "Reports for the AGM"]],
+      ["Community management", ["Announcements and circulars", "Central repository for by-laws, minutes and contracts", "Maintenance tickets with status tracking"]],
+      ["Visitor management", ["Visitor pre-approval by residents", "Check-in for gate staff", "Visitor log for the committee"]],
+      ["Administration", ["Sign-in by phone number and PIN", "Roles for committee, residents and gate staff", "Separate data for each association"]],
     ],
     app: "https://smartapptgold.integratatech.ai", trial: "https://smartapptgold.integratatech.ai/register",
   },
   {
-    slug: "smarterp", name: "SmartERP", tab: "Trading or manufacturing",
+    slug: "smarterp", name: "SmartERP", tab: "Trading and manufacturing",
     who: "For trading and manufacturing MSMEs",
-    line: "Run your sales, stock, production, GST and accounts in one place",
-    lead: "SmartERP covers sales, purchase, inventory, manufacturing and full accounting, with GST and export compliance built in. Ask it about your business in plain language, and it answers from your books.",
-    shots: ["Sales, purchases, profit and cash at a glance", "GSTR-1, worked out from your invoices", "Every sales invoice in one list"],
-    points: ["GSTR-1 and GSTR-3B from your own entries", "Supplier bills read into drafts by AI", "Ask about sales, stock and dues in plain language"],
+    line: "Integrated ERP for sales, inventory, production, GST and accounts",
+    lead: "SmartERP brings together sales, purchasing, inventory, manufacturing and financial accounting, with GST and export compliance built in. An AI assistant answers business questions directly from your books.",
+    shots: ["Business overview: sales, purchases, profit and cash", "GSTR-1, prepared from sales invoices", "Sales invoice register"],
+    points: ["GSTR-1 and GSTR-3B prepared from your entries", "Supplier bills captured by AI", "Business questions answered from your books"],
     ai: [
-      ["Answers about your business", "“Who owes us the most?” or “What was our profit last quarter?”, answered from your own books."],
-      ["Covers the whole business", "Sales, purchases, stock, orders, cash and bank, GST, profit and the balance sheet."],
-      ["Reads supplier bills", "Upload a PDF or a photo. The supplier, bill number, date and every line are filled in for you."],
-      ["Compares bill and delivery", "For goods already received, the supplier’s bill is set beside what came in, so differences show."],
-      ["Tells you your GST position", "Tax on sales, input credit and the net amount payable for any period, worked out from your entries."],
-      ["Follows the conversation", "Ask a second question without starting again. If it had to assume something, such as the period, it says so."],
+      ["Business queries", "Answers questions such as “What was our profit last quarter?” from your own books."],
+      ["Coverage across functions", "Covers sales, purchases, inventory, orders, cash and bank, GST, profit and the balance sheet."],
+      ["Supplier bill capture", "Reads a PDF or photograph and fills in the supplier, bill number, date and line items."],
+      ["Bill and receipt comparison", "Presents the supplier’s bill alongside goods received, so that differences are visible."],
+      ["GST position", "Reports output tax, input tax credit and net payable for any period, based on your entries."],
+      ["Contextual follow-up", "Supports follow-up questions and states any assumption made, such as the reporting period."],
     ],
-    control: "The assistant can only read your data, never change it. A bill read by AI is not posted until your team posts it. You decide which roles can use the assistant.",
+    control: "The assistant has read-only access to your data. Bills captured by AI are posted only by your team, and access to the assistant is controlled by role.",
     groups: [
-      ["Sales", ["Orders, delivery notes, invoices and returns", "CGST, SGST and IGST split automatically", "Foreign-currency invoices"]],
-      ["Purchase", ["Orders, goods receipts and bills matched together", "AI reads supplier bills into drafts", "Returns and recurring expenses"]],
-      ["Stock and production", ["Stock ledger and valuation", "Transfers between branches", "Production orders with bill of materials"]],
-      ["Accounts", ["Ledger, trial balance and profit and loss", "Schedule III balance sheet", "Fixed assets and depreciation"]],
-      ["GST and exports", ["GSTR-1 including exports, and GSTR-3B", "LUT and bond exports", "Shipping bill and bill of entry"]],
-      ["Control", ["Roles and permissions", "Branches with their own GSTIN", "Cloud or on your own servers"]],
+      ["Sales", ["Orders, delivery notes, invoices and returns", "Automatic CGST, SGST and IGST calculation", "Foreign-currency invoicing"]],
+      ["Purchasing", ["Matching of orders, goods receipts and bills", "AI capture of supplier bills", "Returns and recurring expenses"]],
+      ["Inventory and production", ["Stock ledger and valuation", "Inter-branch transfers", "Production orders with bill of materials"]],
+      ["Financial accounting", ["Ledger, trial balance, and profit and loss", "Schedule III balance sheet", "Fixed assets and depreciation"]],
+      ["GST and exports", ["GSTR-1, including exports, and GSTR-3B", "Exports under LUT and bond", "Shipping bill and bill of entry"]],
+      ["Administration", ["Roles and permissions", "Branches with separate GSTINs", "Cloud or on-premises deployment"]],
     ],
     app: "https://erp.integratatech.ai", trial: "https://erp.integratatech.ai/register",
   },
   {
-    slug: "designstudio", name: "Design Studio", tab: "Planning a house",
-    who: "For plot owners, small builders and designers",
-    line: "Plan your house, its structure and its cost by describing it",
-    lead: "Start from your plot, then describe each change in plain words. Design Studio updates the plan, the preliminary structure and the cost estimate together, and runs every check again.",
-    shots: ["A plan changed by typing what you want", "Cost estimate, updated with the plan", "Preliminary structure, for your engineer to check"],
-    points: ["Change the plan in plain words", "Room sizes, clearances and doors checked", "Cost estimate in three grades"],
+    slug: "designstudio", name: "Design Studio", tab: "Residential design",
+    who: "For plot owners, builders and designers",
+    line: "Residential planning with integrated structure and cost estimates",
+    lead: "Describe a requirement in plain language, and Design Studio updates the floor plan, preliminary structure and cost estimate together. Each change is checked for room sizes and clearances, and against your brief.",
+    shots: ["Floor plan, edited through written instructions", "Cost estimate, linked to the plan", "Preliminary structure, for engineering review"],
+    points: ["Plan changes through written instructions", "Checks on room sizes, clearances and doors", "Cost estimates at three specification levels"],
     ai: [
-      ["Changes the plan as you describe", "Type “make the kitchen two feet wider”. The plan changes, and every check runs again."],
-      ["Asks when it isn’t sure", "If a request could mean two things, it gives you the choices first."],
-      ["Lays out the rooms", "Works from your plot and your list of rooms, and shows several layouts to compare."],
-      ["Fixes the issues", "Works through overlaps, tight clearances and door clashes one by one, and shows each step."],
-      ["Meets your brief", "Adjusts the plan until it has the rooms and sizes you asked for, as far as the plot allows."],
-      ["Fits your budget", "Suggests which materials to change when the estimate goes over what you want to spend."],
+      ["Plan editing by instruction", "Applies instructions such as “make the kitchen two feet wider” and repeats every check."],
+      ["Clarification", "Offers alternatives when an instruction can be interpreted in more than one way."],
+      ["Layout generation", "Produces several layouts from your plot and room requirements for comparison."],
+      ["Issue resolution", "Resolves overlaps, clearance and door conflicts step by step, with each step recorded."],
+      ["Alignment with the brief", "Adjusts the plan towards the rooms and sizes in your brief, within the limits of the plot."],
+      ["Budget alignment", "Recommends changes in material specification when the estimate exceeds your budget."],
     ],
-    control: "Every change can be undone. Work done by the fixing agents stays a draft until you keep it, and a qualified engineer must still sign off the structure.",
+    control: "Every change can be reversed. Work completed by the AI agents remains a draft until you accept it, and the structure requires sign-off by a qualified engineer.",
     groups: [
-      ["Start", ["Plot size, setbacks and north direction", "Suggested layouts that fill the plot", "Independent house or stilt plus floors"]],
-      ["Edit", ["Describe a change in plain words", "Undo, redo and compare versions", "See the knock-on effect of each change"]],
-      ["Check", ["Overlaps, clearances and door swings", "Your brief as a checklist", "AI help to fix what fails"]],
-      ["Structure", ["Preliminary columns, beams and footings", "Concrete and steel quantities", "A starting point for your structural engineer to sign off"]],
-      ["Cost", ["Bill of quantities measured from the plan", "Basic, standard and premium rates", "Budget tracking"]],
-      ["Share", ["Read-only links for family and builders", "Opens inside WhatsApp", "Email-code sign-in"]],
+      ["Site and layout", ["Plot size, setbacks and orientation", "Suggested layouts based on the plot", "Independent house or stilt-plus-floors"]],
+      ["Editing", ["Written instructions", "Undo, redo and version comparison", "Impact shown for each change"]],
+      ["Design checks", ["Overlaps, clearances and door swings", "Compliance with your brief", "AI assistance to resolve issues"]],
+      ["Structure", ["Preliminary columns, beams and footings", "Concrete and steel quantities", "Basis for review by your structural engineer"]],
+      ["Cost estimation", ["Bill of quantities measured from the plan", "Basic, standard and premium rates", "Budget monitoring"]],
+      ["Collaboration", ["Read-only links for family and builders", "Opens within WhatsApp", "Secure sign-in by email code"]],
     ],
     app: "https://design.integratatech.ai", trial: "https://design.integratatech.ai/",
   },
@@ -238,79 +238,79 @@ const shell = (path: string, title: string, desc: string, body: string, trial = 
 <style>${CSS}</style></head><body>
 <header><div class="w"><a class="logo" href="/"><img src="/logo.png" width="355" height="96" alt="Integrata home"></a><nav aria-label="Main">${menu(path)}<a href="/company">Company</a><a href="#contact">Contact</a></nav>${tryIt(trial)}</div></header>
 <main>${body}
-<section class="end" id="contact"><div class="w"><div><h2>Try it on your own work</h2><p>Every product has a free trial, so you can see it working before you decide. Questions? Write to <a href="mailto:${MAIL}">${MAIL}</a>.</p></div>${tryIt(trial)}</div></section></main>
-<footer><div class="w"><div class="logo"><img src="/logo.png" width="355" height="96" alt="Integrata"><p>Business software for India, Hong Kong and the GCC. Made in Chennai.</p></div><ul class="two">${P.map((p) => `<li><a href="/${p.slug}">${p.name}</a></li>`).join("")}</ul><ul><li><a href="/company">Company</a></li><li><a href="mailto:${MAIL}">${MAIL}</a></li></ul><p class="legal">© ${YEAR} Integratatech.ai Pvt Ltd. Product screens show sample data.</p></div></footer>
+<section class="end" id="contact"><div class="w"><div><h2>Evaluate with a free trial</h2><p>Every product is available on a free trial, so your team can assess it with your own data. For enquiries, write to <a href="mailto:${MAIL}">${MAIL}</a>.</p></div>${tryIt(trial)}</div></section></main>
+<footer><div class="w"><div class="logo"><img src="/logo.png" width="355" height="96" alt="Integrata"><p>AI-powered business applications for India, Hong Kong and the GCC. Based in Chennai.</p></div><ul class="two">${P.map((p) => `<li><a href="/${p.slug}">${p.name}</a></li>`).join("")}</ul><ul><li><a href="/company">Company</a></li><li><a href="mailto:${MAIL}">${MAIL}</a></li></ul><p class="legal">© ${YEAR} Integratatech.ai Pvt Ltd. Product screens show sample data.</p></div></footer>
 ${MENU_JS}</body></html>`;
 
 // Home page. `in` lists the products that prove a claim; `img` is a close-up in /img. Claim only what those products do.
 type Cap = { tab: string; title: string; text: string; points: string[]; in: string[]; img: string; alt: string };
 const AI: Cap[] = [
   {
-    tab: "Reads documents", title: "It reads what lands in your inbox",
-    text: "Quotations, certificates, bills, challans and financial statements arrive in every format. AI reads them, puts each detail where it belongs, and shows your team what to confirm.",
-    points: ["Emails, PDFs, Excel sheets and scanned pages", "English and Arabic documents", "An enquiry email becomes a draft request, ready to send out"],
-    in: ["quayly", "vendorgate", "smarterp", "statutra"], img: "cap-read", alt: "Freight quotes in Quayly, read by AI from agents’ emails",
+    tab: "Document processing", title: "Document processing in any format",
+    text: "Quotations, certificates, bills, challans and financial statements are read automatically. The details are placed in the relevant fields and presented to your team for confirmation.",
+    points: ["Email, PDF, Excel and scanned documents", "English and Arabic documents", "Draft requests prepared from customer enquiries"],
+    in: ["quayly", "vendorgate", "smarterp", "statutra"], img: "cap-read", alt: "Freight quotations extracted from agent emails in Quayly",
   },
   {
-    tab: "Runs whole jobs", title: "Agents that finish a whole job",
-    text: "Some work takes many steps. Give an agent the goal, and it tries changes, checks each one against the rules, and brings you the result. Nothing changes until you accept it.",
-    points: ["Lays out a house to fit the plot and your brief", "Finds and fixes what breaks the rules", "Shows several options to compare"],
-    in: ["designstudio"], img: "cap-agents", alt: "Design Studio agents: lay out the rooms, give me options, meet the brief, fix the issues, fit my budget",
+    tab: "AI agents", title: "AI agents for multi-step work",
+    text: "Set the objective, and the agent proposes changes, checks each one against the rules and presents the result. Nothing is applied until you accept it.",
+    points: ["House layouts based on the plot and the brief", "Identification and resolution of design issues", "Alternative options for comparison"],
+    in: ["designstudio"], img: "cap-agents", alt: "AI agents in Design Studio, for layout, brief, issues and budget",
   },
   {
-    tab: "Gives advice", title: "Advice learned from your own history",
-    text: "Your past work holds good answers. Our software learns from it and suggests the next move, with the reason behind it.",
-    points: ["The margin with the best expected profit", "Which freight agents to ask, and when they will reply", "Shipments that may run late"],
-    in: ["quayly"], img: "cap-advice", alt: "Quayly advises a 10% margin, with the chance of winning and the expected profit",
+    tab: "Recommendations", title: "Recommendations from your own data",
+    text: "Past transactions are analysed to recommend the next step, together with the reasoning behind it.",
+    points: ["Margin with the best expected profit", "Freight agent selection and expected response time", "Early warning of shipment delays"],
+    in: ["quayly"], img: "cap-advice", alt: "Margin recommendation in Quayly, with win probability and expected profit",
   },
   {
-    tab: "Answers questions", title: "Answers in plain language",
-    text: "Ask as you would ask a colleague. The assistant looks it up in your own records and answers in seconds, so nobody has to build a report.",
-    points: ["Sales, dues, stock, GST and profit", "Suppliers, documents and approvals", "Flats, collections and expenses"],
-    in: ["smarterp", "vendorgate", "smartappt"], img: "cap-answers", alt: "VendorGate, with the box for asking about your suppliers at the top",
+    tab: "Business queries", title: "Business answers in plain language",
+    text: "Ask a question in everyday language. The assistant retrieves the answer from your own records, without the need to prepare a report.",
+    points: ["Sales, receivables, inventory, GST and profit", "Suppliers, documents and approvals", "Maintenance dues, collections and expenses"],
+    in: ["smarterp", "vendorgate", "smartappt"], img: "cap-answers", alt: "Natural-language search across suppliers in VendorGate",
   },
   {
-    tab: "Writes drafts", title: "First drafts, ready to edit",
-    text: "AI writes the first version from the facts on record. Your team corrects it and decides what goes out.",
-    points: ["Board minutes and resolutions", "A summary for the approver, with questions to ask", "A clear to-do list for a supplier who must fix something"],
-    in: ["statutra", "vendorgate"], img: "cap-drafts", alt: "A board meeting in Statutra, the record that minutes are drafted from",
+    tab: "Drafting", title: "Drafts prepared for your review",
+    text: "First drafts are prepared from the facts on record. Your team reviews, edits and decides what is issued.",
+    points: ["Board minutes and resolutions", "Approval summaries with suggested questions", "Correction lists for suppliers"],
+    in: ["statutra", "vendorgate"], img: "cap-drafts", alt: "Board meeting record in Statutra, the basis for draft minutes",
   },
 ];
 const TRUST: [string, string][] = [
-  ["Your people decide", "AI prepares the work. It does not approve a supplier, file a form or make a payment. A person takes that step."],
-  ["Answers come from your records", "Our assistants look figures up in your own data and are built not to guess. In SmartERP, the assistant can only read, never change anything."],
-  ["AI sees only what it needs", "In VendorGate reviews and Statutra minutes, names and numbers can be swapped for codes before any text goes to the AI."],
-  ["You can switch it off", "VendorGate and Statutra let you turn AI off for your workspace. The rules and checks carry on without it."],
+  ["Human approval", "AI prepares the work. Supplier approvals, statutory filings and payments are always completed by a person."],
+  ["Answers based on your records", "Assistants retrieve figures from your own data and are designed not to estimate. In SmartERP, the assistant has read-only access."],
+  ["Data minimisation", "In VendorGate reviews and Statutra minutes, names and numbers can be replaced with codes before text is sent to the AI."],
+  ["Administrative control", "AI can be disabled for your workspace in VendorGate and Statutra. Rules and checks continue to operate without it."],
 ];
-// Things people ask for, and what the product does about it.
+// Example requests, and what the product does in response.
 const ASKS: [ask: string, does: string, slug: string][] = [
-  ["Who owes us more than ₹1 lakh?", "SmartERP answers from your books", "smarterp"],
-  ["Compare these four freight quotes", "Quayly reads the emails and lines up every charge", "quayly"],
-  ["Is this supplier ready to approve?", "VendorGate sums up what to check first", "vendorgate"],
-  ["Draft the minutes of this meeting", "Statutra writes them from the meeting record", "statutra"],
-  ["Make the second bedroom wider", "Design Studio changes the plan and checks it", "designstudio"],
+  ["Which customers owe more than ₹1 lakh?", "SmartERP answers from your books", "smarterp"],
+  ["Compare these four freight quotations", "Quayly extracts and aligns every charge", "quayly"],
+  ["Is this supplier ready for approval?", "VendorGate summarises the points to review", "vendorgate"],
+  ["Draft the minutes of this board meeting", "Statutra prepares them from the meeting record", "statutra"],
+  ["Widen the second bedroom by two feet", "Design Studio updates and checks the plan", "designstudio"],
 ];
 const FACTS: [string, string][] = [
-  ["Where we work", "India, Hong Kong and the GCC"],
-  ["What we know", "Company law, procurement, freight, GST and accounting"],
-  ["Who is behind it", `<a href="/company">Two founders with more than 60 years of experience between them</a>`],
+  ["Markets", "India, Hong Kong and the GCC"],
+  ["Expertise", "Company law, procurement, freight, GST and accounting"],
+  ["Leadership", `<a href="/company#founders">More than 60 years of combined founder experience</a>`],
 ];
-const seen = (c: Cap) => { const a = c.in.map((x) => `<a href="/${x}${AI.includes(c) ? "#ai" : ""}">${P.find((p) => p.slug === x)!.name}</a>`); return `<p class="seen">See it in ${a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a.at(-1) : a[0]}</p>`; };
+const seen = (c: Cap) => { const a = c.in.map((x) => `<a href="/${x}${AI.includes(c) ? "#ai" : ""}">${P.find((p) => p.slug === x)!.name}</a>`); return `<p class="seen">Available in ${a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a.at(-1) : a[0]}</p>`; };
 
 // Tabs on the left, one panel at a time: used for AI abilities and for products.
 type Pick = { id: string; tab: string; text: string; pic: string };
 const picker = (label: string, items: Pick[]) => `<div class="pick"><div class="tabs" role="tablist" aria-label="${label}">${items.map((x, i) => `<button role="tab" id="t-${x.id}" aria-controls="p-${x.id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${x.tab}</button>`).join("")}</div><div class="panes">${items.map((x, i) => `<div class="pane" role="tabpanel" id="p-${x.id}" aria-labelledby="t-${x.id}"${i ? " hidden" : ""}><div>${x.text}</div>${x.pic}</div>`).join("")}</div></div>`;
 const pic = (img: string, alt: string, note: string) => `<figure class="close"><img src="/img/${img}.webp" ${size(img)} alt="${alt}" loading="lazy"><figcaption>${note}</figcaption></figure>`;
 
-const home = () => shell("/", "Integrata: AI that knows the rules of your work", "Integrata builds business software with AI at its centre. It reads documents, answers questions, drafts and runs whole jobs within your rules. For India, Hong Kong and the GCC.", `
-<section class="hero"><div class="w open"><div><h1>AI that knows the rules of your work</h1><p class="intro">We build business software with AI at its centre. It reads your documents, answers your questions, writes first drafts and works through whole jobs, all within the rules you have to follow. Your people make the final call.</p><div class="acts"><a class="btn" href="#ai">See what our AI does</a><a class="link" href="mailto:${MAIL}">Talk to us</a></div></div>
-<div class="asks"><h2>Things you can ask it to do</h2><ul>${ASKS.map(([a, d, slug]) => `<li><a href="/${slug}#ai"><b>“${a}”</b><span>${d}</span></a></li>`).join("")}</ul></div></div></section>
+const home = () => shell("/", "Integrata: AI-powered business applications with built-in compliance", "Integrata develops AI-powered business applications for compliance, procurement, freight, accounting and property management in India, Hong Kong and the GCC.", `
+<section class="hero"><div class="w open"><div><h1>Business AI with compliance built in</h1><p class="intro">Integrata develops business applications that automate document processing, analysis and drafting in compliance, procurement, freight and accounting. Regulatory rules are built in, and your team retains final approval.</p><div class="acts"><a class="btn" href="#ai">Explore our AI capabilities</a><a class="link" href="mailto:${MAIL}">Contact us</a></div></div>
+<div class="asks"><h2>Example requests</h2><ul>${ASKS.map(([a, d, slug]) => `<li><a href="/${slug}#ai"><b>“${a}”</b><span>${d}</span></a></li>`).join("")}</ul></div></div></section>
 <section class="facts" aria-label="About Integrata"><div class="w"><dl>${FACTS.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl></div></section>
-<section id="ai" class="light"><div class="w"><h2>What our AI does</h2>
-${picker("What our AI does", AI.map((c) => ({ id: c.img, tab: c.tab, text: `<h3>${c.title}</h3><p class="say">${c.text}</p>${ticks(c.points)}${seen(c)}`, pic: pic(c.img, c.alt, c.alt) })))}</div></section>
-<section class="sky"><div class="w"><h2>AI you stay in charge of</h2><div class="feats four">${TRUST.map(([t, d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join("")}</div></div></section>
-<section class="hero" id="products"><div class="w"><h2>Our products</h2>
-${picker("What you do", P.map((p) => ({ id: p.slug, tab: p.tab, text: `<p class="nm">${p.name}</p><h3>${p.line}</h3>${ticks(p.points)}<div class="acts">${tryIt(p.trial)}<a class="link" href="/${p.slug}">See ${p.name}</a></div>`, pic: pic(p.slug + "-c", `${p.name} screen: ${p.shots[0]}`, `Real ${p.name} screen, sample data`) })))}</div></section>
+<section id="ai" class="light"><div class="w"><h2>AI capabilities</h2>
+${picker("AI capabilities", AI.map((c) => ({ id: c.img, tab: c.tab, text: `<h3>${c.title}</h3><p class="say">${c.text}</p>${ticks(c.points)}${seen(c)}`, pic: pic(c.img, c.alt, c.alt) })))}</div></section>
+<section class="sky"><div class="w"><h2>Responsible AI, under your control</h2><div class="feats four">${TRUST.map(([t, d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join("")}</div></div></section>
+<section class="hero" id="products"><div class="w"><h2>Products</h2>
+${picker("Products by sector", P.map((p) => ({ id: p.slug, tab: p.tab, text: `<p class="nm">${p.name}</p><h3>${p.line}</h3>${ticks(p.points)}<div class="acts">${tryIt(p.trial)}<a class="link" href="/${p.slug}">Learn more</a></div>`, pic: pic(p.slug + "-c", `${p.name} screen: ${p.shots[0]}`, `${p.name}, shown with sample data`) })))}</div></section>
 <script>document.querySelectorAll('[role=tablist]').forEach(L=>{const T=[...L.children],go=(t,f)=>{T.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(f)t.focus()};T.forEach((t,i)=>{t.onclick=()=>go(t);t.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go(T[(i+d+T.length)%T.length],1)}}})})</script>`);
 
 const RULES: [string, string][] = [
@@ -324,9 +324,9 @@ const RULES: [string, string][] = [
 
 const product = (p: Product) => shell(`/${p.slug}`, `${p.name}: ${p.line} | Integrata`, p.lead, `
 <section class="hero"><div class="w lead"><p class="who">${p.name}. ${p.who}</p><h1>${p.line}</h1><p class="intro">${p.lead}</p><div class="acts">${tryIt(p.trial)}<a class="link" href="${p.app}">Sign in</a></div>${shot(p, 1, true)}</div></section>
-<section class="sky" id="ai"><div class="w"><h2>What AI does in ${p.name}</h2><div class="feats">${p.ai.map(([t, d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join("")}</div><p class="control"><b>You stay in charge.</b> ${p.control}</p></div></section>
-<section><div class="w"><h2>Everything in ${p.name}</h2><div class="feats">${p.groups.map(([t, xs]) => `<div><h3>${t}</h3><ul>${xs.map((x) => `<li>${x}</li>`).join("")}</ul></div>`).join("")}</div></div></section>
-<section class="inside"><div class="w"><h2>A closer look</h2><div class="two-up">${shot(p, 2)}${shot(p, 3)}</div><p class="note">Real screens with sample data. The companies and people shown are made up.</p></div></section>`, p.trial);
+<section class="sky" id="ai"><div class="w"><h2>AI capabilities in ${p.name}</h2><div class="feats">${p.ai.map(([t, d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join("")}</div><p class="control"><b>Human oversight.</b> ${p.control}</p></div></section>
+<section><div class="w"><h2>Features</h2><div class="feats">${p.groups.map(([t, xs]) => `<div><h3>${t}</h3><ul>${xs.map((x) => `<li>${x}</li>`).join("")}</ul></div>`).join("")}</div></div></section>
+<section class="inside"><div class="w"><h2>Product screens</h2><div class="two-up">${shot(p, 2)}${shot(p, 3)}</div><p class="note">Actual product screens with sample data. Companies and individuals shown are fictitious.</p></div></section>`, p.trial);
 
 type Person = { name: string; key: string; role: string; line: string; bio: string[]; li: string };
 const TEAM: Person[] = [
