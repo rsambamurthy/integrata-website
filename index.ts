@@ -314,12 +314,12 @@ ${picker("What you do", P.map((p) => ({ id: p.slug, tab: p.tab, text: `<p class=
 <script>document.querySelectorAll('[role=tablist]').forEach(L=>{const T=[...L.children],go=(t,f)=>{T.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(f)t.focus()};T.forEach((t,i)=>{t.onclick=()=>go(t);t.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go(T[(i+d+T.length)%T.length],1)}}})})</script>`);
 
 const RULES: [string, string][] = [
-  ["AI drafts, your team checks", "It reads documents, answers questions and suggests changes, and shows your team what to confirm."],
-  ["Every change is recorded", "Who changed what, and when, is kept in a log you can look up."],
-  ["Your data stays yours", "Each customer’s data is kept separate, and sensitive details such as bank numbers are encrypted."],
-  ["Fits your rules", "Forms, approval levels and due-date rules can be set to match how you work, without custom code."],
-  ["Works with what you have", "We connect to systems you already run, including SAP, Microsoft Dynamics, Oracle EBS and Razorpay."],
-  ["Our cloud or your servers", "VendorGate and SmartERP can also be installed on your own servers."],
+  ["AI with human oversight", "AI reads documents, answers questions and prepares drafts. Your team reviews and approves the outcome."],
+  ["Complete audit trail", "Every change is recorded with what was changed, by whom and when."],
+  ["Data protection", "Each customer’s data is kept separate, and sensitive details such as bank account numbers are encrypted."],
+  ["Configurable to your policies", "Forms, approval levels and due-date rules are set to your policies, without custom development."],
+  ["Integration with existing systems", "Our products connect with SAP, Microsoft Dynamics, Oracle EBS and Razorpay."],
+  ["Flexible deployment", "Products run in our cloud. VendorGate and SmartERP can also be deployed on your own servers."],
 ];
 
 const product = (p: Product) => shell(`/${p.slug}`, `${p.name}: ${p.line} | Integrata`, p.lead, `
@@ -331,29 +331,29 @@ const product = (p: Product) => shell(`/${p.slug}`, `${p.name}: ${p.line} | Inte
 type Person = { name: string; key: string; role: string; line: string; bio: string[]; li: string };
 const TEAM: Person[] = [
   {
-    name: "Sambamurthy", key: "SAMBAMURTHY", role: "Co-founder", line: "Managed lending and insurance solutions, and ran technology inside a finance company",
+    name: "Sambamurthy", key: "SAMBAMURTHY", role: "Co-founder", line: "Managed lending and insurance solutions, and business technology at a finance company",
     bio: [
-      "Sambamurthy leads product strategy and design at Integrata, from the compliance and accounting rules to the code that enforces them. He brings more than 35 years of work experience, most of it in software for banks, lenders and insurers.",
-      "He knows this work from both sides. As a supplier, he worked in product engineering at Polaris, headed banking delivery and the insurance practice at 3i Infotech, and was Vice President of Software Services at Raqmiyat in Dubai. As a customer, he managed innovation and business technology at Bahrain Commercial Facilities Company, and learned what it is like to live with software after the vendor has left.",
-      "That is why our products put rules, approvals and records first.",
+      "Sambamurthy leads product strategy and design at Integrata, from compliance and accounting requirements through to implementation. He brings more than 35 years of work experience, most of it in software for banks, lenders and insurers.",
+      "His career covers both sides of financial technology. As a supplier, he worked in product engineering at Polaris, headed banking delivery and the insurance practice at 3i Infotech, and was Vice President of Software Services at Raqmiyat in Dubai. As a customer, he managed innovation and business technology at Bahrain Commercial Facilities Company, gaining first-hand insight into how business systems perform long after delivery.",
+      "This experience shapes the emphasis our products place on rules, approvals and auditability.",
     ],
     li: "https://www.linkedin.com/in/murthy-rs-42a8415",
   },
   {
-    name: "Shahul Hameed", key: "SHAHUL", role: "Director and co-founder", line: "Has run technology companies, telecom programmes and a family business",
+    name: "Shahul Hameed", key: "SHAHUL", role: "Director and co-founder", line: "Leadership experience across technology companies, telecom programmes and a family business",
     bio: [
       "Shahul brings three decades of experience in operations, customer delivery and business development, across telecom, IT services and food retail.",
-      "An engineer by background, from MCI Worldcom, he has managed large telecom programmes at Reliance and spent 13 years as Chief Operating Officer of Excelencia, where he is still an advisor. He knows small business from the owner’s side too, through his family’s restaurant, Great Moghul Briyani.",
-      "He also founded Donateameal.net, which cooks and delivers donated meals to people in need every day. Outside work he is a distance runner who mentors others to start.",
+      "An engineer by background, from MCI Worldcom, he has managed large telecom programmes at Reliance and spent 13 years as Chief Operating Officer of Excelencia, where he is still an advisor. He also brings a business owner’s perspective through his family’s restaurant, Great Moghul Briyani.",
+      "He is the founder of Donateameal.net, which prepares and delivers donated meals to people in need every day. He is also a distance runner who mentors new runners.",
     ],
     li: "https://www.linkedin.com/in/shahulhameed",
   },
 ];
 const person = (p: Person) => `<article><div><h3>${p.name}</h3><p class="role">${env(p.key + "_TITLE", p.role)}</p><p class="line">${p.line}</p><a class="link" href="${p.li}">${LI}LinkedIn</a></div><div class="bio">${(Bun.env[p.key + "_BIO"] || "").trim() ? `<p>${env(p.key + "_BIO", "")}</p>` : p.bio.map((x) => `<p>${x}</p>`).join("")}</div></article>`;
-const company = () => shell("/company", "Company | Integrata", "Integratatech.ai Pvt Ltd builds business software in Chennai for India, Hong Kong and the GCC. Meet the founders and see how we build.", `
-<section class="hero"><div class="w lead"><p class="who">Integratatech.ai Pvt Ltd</p><h1>An AI software company from Chennai</h1><p class="intro">We build software for work that runs on forms, approvals and due dates. We know the rules behind the paperwork, and we build AI that works within them.</p><div class="acts"><a class="btn" href="/#products">See our products</a><a class="link" href="mailto:${MAIL}">Talk to us</a></div></div></section>
-<section id="founders"><div class="w"><h2>Founders who have done the work</h2><p class="intro">Between them, Sambamurthy and Shahul have more than 60 years of experience building software, running delivery teams and owning businesses in India and the Gulf.</p><div class="ppl">${TEAM.map(person).join("")}</div></div></section>
-<section class="sky"><div class="w"><h2>How we build</h2><div class="feats">${RULES.map(([t, d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join("")}</div></div></section>`);
+const company = () => shell("/company", "Company | Integrata", "Integratatech.ai Pvt Ltd develops AI-powered business applications for compliance, procurement, logistics, accounting and property management in India, Hong Kong and the GCC.", `
+<section class="hero"><div class="w lead"><p class="who">About Integrata</p><h1>AI-powered software for compliance and business operations</h1><p class="intro">Integratatech.ai develops business applications for corporate compliance, procurement, logistics, accounting and property management. Our products combine domain expertise with artificial intelligence, governed by clear controls and human approval. Based in Chennai, we build for organisations in India, Hong Kong and the GCC.</p><div class="acts"><a class="btn" href="/#products">Explore our products</a><a class="link" href="mailto:${MAIL}">Contact us</a></div></div></section>
+<section id="founders"><div class="w"><h2>Leadership</h2><p class="intro">Our founders bring more than 60 years of combined experience in enterprise software, programme delivery and business management across India and the Gulf.</p><div class="ppl">${TEAM.map(person).join("")}</div></div></section>
+<section class="sky"><div class="w"><h2>Our principles</h2><div class="feats">${RULES.map(([t, d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join("")}</div></div></section>`);
 
 // Each picture's address carries a mark of its contents, so browsers can keep it but fetch a replaced one at once.
 const marked = (html: string) => html.replace(/\/img\/[\w-]+\.webp/g, (f) => `${f}?v=${Bun.hash(readFileSync(import.meta.dir + f)).toString(36).slice(0, 6)}`);
