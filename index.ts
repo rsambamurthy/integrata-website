@@ -1,5 +1,6 @@
 // Integrata website. One file: Bun serves it on Railway; `EXPORT_DIR=out bun index.ts` writes plain HTML for any host.
 // Everything a visitor reads about a product lives once, in P below. Add a product = one entry.
+import { readFileSync } from "node:fs";
 const MAIL = "info@integratatech.ai", SITE = "https://www.integratatech.ai";
 const YEAR = new Date().getFullYear();
 const esc = (v: string) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -363,7 +364,9 @@ const company = () => shell("/company", "Company | Integrata", "Integratatech.ai
 <section id="founders"><div class="w"><h2>Founders who have done the work</h2><p class="intro">Between them, Sambamurthy and Shahul have more than 60 years of experience building software, running delivery teams and owning businesses in India and the Gulf.</p><div class="ppl">${TEAM.map(person).join("")}</div></div></section>
 <section class="sky"><div class="w"><h2>How we build</h2><div class="feats">${RULES.map(([t, d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join("")}</div></div></section>`);
 
-const PAGES: Record<string, string> = { "/": home(), "/company": company(), ...Object.fromEntries(P.map((p) => [`/${p.slug}`, product(p)])) };
+// Each picture's address carries a mark of its contents, so browsers can keep it but fetch a replaced one at once.
+const marked = (html: string) => html.replace(/\/img\/[\w-]+\.webp/g, (f) => `${f}?v=${Bun.hash(readFileSync(import.meta.dir + f)).toString(36).slice(0, 6)}`);
+const PAGES: Record<string, string> = Object.fromEntries(Object.entries({ "/": home(), "/company": company(), ...Object.fromEntries(P.map((p) => [`/${p.slug}`, product(p)])) }).map(([k, h]) => [k, marked(h)]));
 const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1f2758"/><circle cx="16" cy="9" r="3.4" fill="#e2343f"/><rect x="13" y="14.5" width="6" height="11.5" rx="1" fill="#fff"/></svg>`;
 const ROBOTS = `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`;
 const SITEMAP = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(PAGES).map((k) => `<url><loc>${SITE}${k}</loc></url>`).join("")}</urlset>`;
