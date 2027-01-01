@@ -10,7 +10,7 @@ type Product = {
   /** Real screens in /img: <slug>-1 (main), -2, -3 (details) and -c (close-up for small spaces). */
   shots: [main: string, second: string, third: string];
   points: string[]; groups: [string, string[]][];
-  app: string; trial: string; change?: [before: string, after: string];
+  app: string; trial: string;
 };
 
 const P: Product[] = [
@@ -21,7 +21,6 @@ const P: Product[] = [
     lead: "Statutra works out what each client company owes under the Companies Act, takes every filing from draft to MCA approval, and keeps the meetings, minutes and registers behind it.",
     shots: ["The compliance calendar, with the next filings for every client", "A board meeting, from agenda to signed minutes", "MGT-7 form data, filled from your own records"],
     points: ["Due dates worked out from each client's own facts", "A second person checks every filing before it goes", "AOC-4 XBRL document generated from your data"],
-    change: ["Due dates for every client sit in spreadsheets, and someone has to remember to look.", "Each client's calendar builds itself, moves when the AGM date moves, and sends one reminder email a day."],
     groups: [
       ["Calendar", ["AOC-4, MGT-7, DPT-3, MSME-1, board meetings, AGM and more", "Late-fee estimates when a date is missed", "Event filings such as DIR-12 and PAS-3 added as things happen", "GST, income-tax and TDS dates tracked too, if you switch them on"]],
       ["Filings", ["Prepare, review, client approval, file, MCA approval", "Whoever drafts a filing cannot approve it", "MCA form data laid out in the form's own order", "Chrome extension that fills the MCA portal"]],
@@ -39,7 +38,6 @@ const P: Product[] = [
     lead: "Suppliers fill in their own profile and upload their documents. VendorGate checks them against government registries before your approvers see them, then passes approved suppliers to your ERP.",
     shots: ["Every supplier and where each one stands", "How long onboarding takes, and where it slows down", "One approved supplier, with risk and re-check dates"],
     points: ["Suppliers enter their own details, once", "GSTIN, PAN, bank and sanctions checked automatically", "Approved suppliers go to SAP, Dynamics or Oracle EBS"],
-    change: ["Supplier forms, PAN copies and cancelled cheques arrive by email, and someone retypes them into the ERP.", "Suppliers fill in their own profile, the checks run by themselves, and approved ones go straight to the ERP."],
     groups: [
       ["Onboarding", ["Invite, supplier self-service profile, multi-level approval", "Forms, documents and workflow you can configure", "Suppliers sign in with a one-time code, no password"]],
       ["Verification", ["India: GSTIN, PAN, bank, MCA company and Udyam", "GCC: commercial registration, VAT and IBAN", "Sanctions and politically exposed person screening"]],
@@ -57,7 +55,6 @@ const P: Product[] = [
     lead: "Send one request to all your partner agents by email. Quayly reads their replies, lines up the charges so you can compare them fairly, and turns the best one into a quotation with your margin.",
     shots: ["Agent quotes, compared charge by charge", "What each agent quoted, read from their emails", "The customer quotation, with your margin added"],
     points: ["One request goes to every agent by email", "AI reads replies in email, PDF, Excel or scans", "Customer quotation with your margin added"],
-    change: ["Agents reply in emails, PDFs and Excel sheets, each with different charges, and comparing them takes the afternoon.", "Replies are read and lined up charge by charge, so you can pick one and send the quotation."],
     groups: [
       ["Ask for rates", ["One RFQ to many partner agents", "Goes out from your own mailbox", "Agents just reply by email, with nothing to install"]],
       ["Compare", ["AI reads email text, PDF, Excel and scanned quotes", "Charges lined up by leg, basis and currency", "Your stored rate cards alongside"]],
@@ -122,14 +119,14 @@ const P: Product[] = [
 ];
 
 // Pixel sizes, so pages do not jump while pictures load.
-const SIZES: Record<string, [number, number]> = {"designstudio-1": [1800, 1125], "designstudio-2": [1400, 875], "designstudio-3": [1400, 875], "designstudio-c": [1095, 840], "quayly-1": [1800, 1125], "quayly-2": [1400, 875], "quayly-3": [1400, 875], "quayly-c": [1100, 844], "smartappt-1": [1800, 1125], "smartappt-2": [1400, 875], "smartappt-3": [780, 1300], "smartappt-c": [780, 600], "smarterp-1": [1800, 1125], "smarterp-2": [1400, 875], "smarterp-3": [1400, 875], "smarterp-c": [870, 668], "statutra-1": [1800, 1125], "statutra-2": [1400, 875], "statutra-3": [1400, 875], "statutra-c": [1100, 795], "vendorgate-1": [1800, 1125], "vendorgate-2": [1400, 875], "vendorgate-3": [1400, 875], "vendorgate-c": [1100, 732]};
+const SIZES: Record<string, [number, number]> = {"cap-read": [1330, 625], "cap-rules": [1352, 650], "cap-check": [1380, 670], "cap-books": [1380, 365], "designstudio-1": [1800, 1125], "designstudio-2": [1400, 875], "designstudio-3": [1400, 875], "designstudio-c": [1095, 840], "quayly-1": [1800, 1125], "quayly-2": [1400, 875], "quayly-3": [1400, 875], "quayly-c": [1100, 844], "smartappt-1": [1800, 1125], "smartappt-2": [1400, 875], "smartappt-3": [780, 1300], "smartappt-c": [780, 600], "smarterp-1": [1800, 1125], "smarterp-2": [1400, 875], "smarterp-3": [1400, 875], "smarterp-c": [870, 668], "statutra-1": [1800, 1125], "statutra-2": [1400, 875], "statutra-3": [1400, 875], "statutra-c": [1100, 795], "vendorgate-1": [1800, 1125], "vendorgate-2": [1400, 875], "vendorgate-3": [1400, 875], "vendorgate-c": [1100, 732]};
 const TICK = `<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
 const LI = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>`;
 const ticks = (xs: string[]) => `<ul class="ticks">${xs.map((x) => `<li>${TICK}<span>${x}</span></li>`).join("")}</ul>`;
 const tryIt = (href: string) => `<a class="btn" href="${href}">Start a free trial</a>`;
 const size = (f: string) => { const [w, h] = SIZES[f]; return `width="${w}" height="${h}"`; };
 const shot = (p: Product, n: 1 | 2 | 3, eager = false) => `<figure class="shot${p.slug === "smartappt" && n === 3 ? " tall" : ""}"><picture>${n === 1 ? `<source media="(max-width:700px)" srcset="/img/${p.slug}-c.webp">` : ""}<img src="/img/${p.slug}-${n}.webp" ${size(`${p.slug}-${n}`)} alt="${p.name} screen: ${p.shots[n - 1]}"${eager ? "" : ' loading="lazy"'}></picture><figcaption>${p.shots[n - 1]}</figcaption></figure>`;
-const close = (p: Product, first: boolean) => `<figure class="close"><img src="/img/${p.slug}-c.webp" ${size(p.slug + "-c")} alt="${p.name} screen: ${p.shots[0]}"${first ? "" : ' loading="lazy"'}><figcaption>Real ${p.name} screen, sample data</figcaption></figure>`;
+const close = (p: Product) => `<figure class="close"><img src="/img/${p.slug}-c.webp" ${size(p.slug + "-c")} alt="${p.name} screen: ${p.shots[0]}" loading="lazy"><figcaption>Real ${p.name} screen, sample data</figcaption></figure>`;
 
 const CSS = `
 :root{--navy:#1f2758;--deep:#141a3d;--red:#d42a36;--ink:#161b3a;--mute:#545b7c;--line:#dfe1ec;--sky:#dfe5fb;--ok:#13794f}
@@ -150,12 +147,17 @@ header{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid v
 .hero{background:var(--navy);color:#fff}.hero .intro{color:#ccd3f0}.hero .tick{stroke:#8fe0bb}
 .pick{display:grid;grid-template-columns:215px minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:44px}
 .tabs{display:grid;align-content:start;border-top:1px solid #46508a}.tabs button{all:unset;box-sizing:border-box;cursor:pointer;min-height:54px;display:flex;align-items:center;padding:8px 14px;border-bottom:1px solid #46508a;font-weight:600;color:#ccd3f0}.tabs button:hover{color:#fff}.tabs button:focus-visible{outline:3px solid #aebcff;outline-offset:-3px}.tabs button[aria-selected=true],.tabs button[aria-selected=true]:hover{background:#fff;color:var(--navy);font-weight:800}
-.pane{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(24px,4vw,52px);align-items:start}.pane[hidden]{display:none}.pane h2{font-size:clamp(25px,2.5vw,32px)}.pane .nm{font-weight:700;margin-bottom:10px;color:#ccd3f0}.pane .ticks{margin:22px 0 26px}
+.pane{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(24px,4vw,52px);align-items:start}.pane[hidden]{display:none}.pane h3{font-weight:800;letter-spacing:-.025em;font-size:clamp(25px,2.5vw,32px)}.pane .nm{font-weight:700;margin-bottom:10px;color:#ccd3f0}.pane .ticks{margin:22px 0 26px}
 .close img{width:100%;height:auto;border-radius:6px;box-shadow:10px 10px 0 #2f3974}.close figcaption{color:#ccd3f0;font-size:14px;margin-top:20px}
-.chg{margin-top:44px;border-top:2px solid var(--ink)}.chg article{display:grid;grid-template-columns:210px 1fr 1fr;gap:14px 40px;padding:28px 0;border-bottom:1px solid var(--line)}.chg h4{font-size:15px;color:var(--mute);font-weight:600}.chg .aft{font-weight:600}.chg h3 a{text-underline-offset:5px}
-.sky{background:var(--sky)}.list{margin-top:40px;border-top:2px solid var(--ink)}.list li{display:grid;grid-template-columns:220px 1fr auto;gap:8px 32px;align-items:center;padding:20px 0;border-bottom:1px solid #b9c3ea}.list h3 small{display:block;font-size:15px;font-weight:600;color:var(--mute);letter-spacing:0;margin-top:5px}.list p b{display:block}.list p span{color:var(--mute);font-size:16px}.list .acts{justify-content:flex-end;gap:0 22px}
+.sky{background:var(--sky)}
+.open{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(40px,6vw,88px);align-items:center}.open .acts{margin-top:32px}
+.flow h2{font-size:18px;letter-spacing:0;line-height:1.4;margin-bottom:22px;color:#ccd3f0;font-weight:600}.flow li{position:relative;padding:0 0 22px 40px}.flow li:last-child{padding-bottom:0}.flow li::before{content:"";box-sizing:border-box;position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid var(--red)}.flow li:not(:last-child)::after{content:"";position:absolute;left:8px;top:28px;bottom:0;width:2px;background:#56609c}.flow b{display:block;font-size:20px;line-height:1.35}.flow span{color:#ccd3f0;font-size:16px}
+.facts{background:var(--deep);color:#fff;padding-block:30px}.facts dl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 48px}.facts dt{color:#aeb7dc;font-size:15px}.facts dd{font-weight:600;line-height:1.45;margin-top:3px}
+.cap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(52px,7vw,88px)}.cap h3,.more h3{font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em}.cap p,.more p{color:var(--mute);margin-top:12px}.cap .ticks{margin-top:18px}.seen{font-size:16px}.seen a{font-weight:700;color:var(--ink);text-underline-offset:4px}
+.pic{background:var(--sky);border-radius:8px;padding:22px 0 0 22px;overflow:hidden}.pic img{width:100%;height:auto;border-radius:6px 0 0 0}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:40px 72px;margin-top:clamp(60px,8vw,100px)}.more>div{border-top:2px solid var(--ink);padding-top:22px}.more .ticks{margin-top:18px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:40px 72px;margin:40px 0 28px}.duo>div{border-top:2px solid var(--ink);padding-top:18px}.duo p{margin-top:8px;color:var(--mute)}
 .rules{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 64px;margin-top:44px}.rules p{color:var(--mute);margin-top:8px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px;counter-reset:s}.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:18px}.steps li::before{content:counter(s);font-size:40px;font-weight:800;line-height:1;display:block;margin-bottom:14px;color:var(--red)}.steps p{color:var(--mute);margin-top:6px}
 .end{background:var(--navy);color:#fff}.end .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:30px}.end p{color:#ccd3f0;margin-top:12px;max-width:560px}
 .lead h1{max-width:820px}.lead .acts{margin:28px 0 48px}.shot img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}.shot figcaption{font-weight:600;margin-top:14px}.hero .shot img{border:0}.hero .shot figcaption{color:#ccd3f0}.hero:has(.shot){padding-bottom:48px}
 .inside{padding-top:0}.two-up{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;align-items:start}.tall img{max-width:340px;margin-inline:auto}.tall picture{display:block;background:var(--sky);border-radius:8px;padding:28px 28px 0;overflow:hidden;height:0;padding-bottom:62.5%}.tall figcaption{margin-top:14px}.note{color:var(--mute);font-size:15px;margin-top:28px}
@@ -165,8 +167,8 @@ header{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid v
 footer{padding:52px 0 40px;font-size:15px;color:var(--mute)}footer .w{display:grid;grid-template-columns:1.5fr 2fr 1fr;gap:36px}footer a{text-decoration:none;display:inline-block;padding:5px 0}footer a:hover{text-decoration:underline}footer .two{columns:2}footer .logo img{margin-bottom:14px}.legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px}
 .menu{position:relative}.menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:5px;font-weight:600;padding-block:10px}.menu summary::-webkit-details-marker{display:none}.menu summary svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.menu[open] summary svg{transform:rotate(180deg)}
 .menu ul{position:absolute;top:calc(100% + 13px);left:-20px;width:390px;max-height:calc(100vh - 90px);overflow:auto;background:#fff;border:1px solid var(--line);border-top:3px solid var(--navy);box-shadow:0 14px 30px #141a3d2b;padding:6px 0}.menu li a{display:block;padding:10px 20px;line-height:1.4}.menu li b{display:block;font-weight:700}.menu li span{color:var(--mute);font-size:14.5px;font-weight:400}header .menu li a:hover{background:var(--sky);text-decoration:none}.menu a[aria-current]{box-shadow:inset 4px 0 0 var(--red)}
-@media(max-width:980px){.pick{grid-template-columns:1fr}.tabs{grid-template-columns:1fr 1fr 1fr;border-left:1px solid #46508a}.tabs button{border-right:1px solid #46508a}.chg article{grid-template-columns:1fr 1fr}.chg h3{grid-column:1/-1}.list li{grid-template-columns:1fr 1fr}.list .acts{grid-column:1/-1;justify-content:start}.feats{grid-template-columns:1fr 1fr}}
-@media(max-width:700px){.w{padding-inline:18px}header .w{gap:18px;min-height:64px}.logo img{width:96px}header nav{gap:16px;font-size:15px}header .btn{display:none}.menu{position:static}.menu summary{gap:2px}.menu ul{top:100%;left:0;right:0;width:auto;max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px)}.tabs{grid-template-columns:1fr 1fr;font-size:15px}.pick{margin-top:30px}.pane,.two-up,.chg article,.list li,.rules,.steps,.feats,.ppl article,footer .w{grid-template-columns:1fr}.close img{box-shadow:6px 6px 0 #2f3974}.tall picture{padding-bottom:110%}.intro{font-size:17px}.feats{gap:32px}}
+@media(max-width:980px){.pick{grid-template-columns:1fr}.tabs{grid-template-columns:1fr 1fr 1fr;border-left:1px solid #46508a}.tabs button{border-right:1px solid #46508a}.feats{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.w{padding-inline:18px}header .w{gap:18px;min-height:64px}.logo img{width:96px}header nav{gap:16px;font-size:15px}header .btn{display:none}.menu{position:static}.menu summary{gap:2px}.menu ul{top:100%;left:0;right:0;width:auto;max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px)}.tabs{grid-template-columns:1fr 1fr;font-size:15px}.pick{margin-top:30px}.open,.facts dl,.cap,.more,.duo,.pane,.two-up,.rules,.feats,.ppl article,footer .w{grid-template-columns:1fr}.close img{box-shadow:6px 6px 0 #2f3974}.tall picture{padding-bottom:110%}.intro{font-size:17px}.feats{gap:32px}.cap{gap:24px}.pic{padding:16px 0 0 16px}.pic img{width:140%;max-width:none}.facts dl{gap:16px}}
 @media(max-width:380px){header .w{gap:10px}header nav{gap:11px;font-size:14px}.logo img{width:84px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}`;
 
@@ -187,14 +189,70 @@ const shell = (path: string, title: string, desc: string, body: string, trial = 
 <footer><div class="w"><div class="logo"><img src="/logo.png" width="355" height="96" alt="Integrata"><p>Business software for India, Hong Kong and the GCC. Made in Chennai.</p></div><ul class="two">${P.map((p) => `<li><a href="/${p.slug}">${p.name}</a></li>`).join("")}</ul><ul><li><a href="/company">Company</a></li><li><a href="mailto:${MAIL}">${MAIL}</a></li></ul><p class="legal">© ${YEAR} Integratatech.ai Pvt Ltd. Product screens show sample data.</p></div></footer>
 ${MENU_JS}</body></html>`;
 
-const home = () => shell("/", "Integrata: software that handles the paperwork", "Software for CS and CA firms, procurement teams, freight forwarders, apartment associations and small manufacturers. By Integratatech.ai, Chennai.", `
-<section class="hero"><div class="w"><h1>Software that handles the paperwork</h1><p class="intro">Choose what you do, and see what we take off your desk.</p>
+// What we can do, shown on the home page. `in` lists the products that prove it; `img` is a close-up in /img.
+type Cap = { title: string; text: string; points: string[]; in: string[]; img?: string; alt?: string };
+const CAPS: Cap[] = [
+  {
+    title: "We put the rulebook into the software",
+    text: "Company law, GST and export rules decide what has to be done and by when. We build those rules in, so the software works out the due dates, fills the forms and points out what is missing.",
+    points: ["Companies Act filings and meetings", "GST returns, including exports", "VAT and commercial registration checks for the GCC"],
+    in: ["statutra", "smarterp", "vendorgate"], img: "cap-rules", alt: "Annual return form in Statutra, with 36 of 37 fields filled from records",
+  },
+  {
+    title: "AI reads the documents for you",
+    text: "Certificates, bills, quotations and scans arrive in every format. Our software reads them, puts the details where they belong, and shows your team what to confirm.",
+    points: ["Email, PDF, Excel and scanned pages", "Your team confirms what it read", "Questions answered in plain language"],
+    in: ["quayly", "vendorgate", "smarterp", "statutra"], img: "cap-read", alt: "Freight quotes in Quayly, read by AI from agents' emails",
+  },
+  {
+    title: "Checks and approvals you can trust",
+    text: "Details are checked against official records first, then go to the right people for approval. You can always see who did what, and when.",
+    points: ["GSTIN, PAN, bank, company and sanctions checks", "Approval in one or several levels", "A full record of every change"],
+    in: ["vendorgate", "statutra"], img: "cap-check", alt: "Supplier record in VendorGate, with its risk, approval and re-check dates",
+  },
+  {
+    title: "Proper accounts, not just totals",
+    text: "Where money is involved, we build real double-entry books, so every bill, receipt and expense ends up in reports your auditor will recognise.",
+    points: ["Ledgers, trial balance and balance sheet", "Stock, fixed assets and depreciation", "Online collections with automatic receipts"],
+    in: ["smarterp", "smartappt"], img: "cap-books", alt: "GSTR-1 in SmartERP, worked out from sales invoices",
+  },
+  {
+    title: "Connected to what you already run",
+    text: "New software should not mean typing things twice. Ours passes work to and from the systems you have.",
+    points: ["SAP, Microsoft Dynamics and Oracle EBS", "Razorpay for payments", "Your own mailbox, and APIs for other systems"],
+    in: ["vendorgate", "quayly", "smartappt"],
+  },
+  {
+    title: "Security and privacy from the start",
+    text: "We handle bank details, tax numbers and company records, so protection is part of the design.",
+    points: ["Each customer's data kept separate", "Two-factor sign-in and role-based access", "DPDP Act consent, export and erasure", "Our cloud, or your own servers"],
+    in: ["vendorgate", "statutra", "smarterp"],
+  },
+];
+const FLOW: [string, string][] = [
+  ["Read", "AI takes the details from the document"],
+  ["Checked", "Against the rules and official records"],
+  ["Approved", "By the people you choose"],
+  ["Recorded", "In your books and the change log"],
+  ["Passed on", "To your ERP, the government portal or your customer"],
+];
+const FACTS: [string, string][] = [
+  ["Where we work", "India, Hong Kong and the GCC"],
+  ["What we know", "Company law, procurement, freight, GST and accounting"],
+  ["Who is behind it", "Two founders with more than 60 years of experience between them"],
+];
+const seen = (c: Cap) => { const a = c.in.map((x) => `<a href="/${x}">${P.find((p) => p.slug === x)!.name}</a>`); return `<p class="seen">See it in ${a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a.at(-1) : a[0]}</p>`; };
+const capText = (c: Cap) => `<div><h3>${c.title}</h3><p>${c.text}</p>${ticks(c.points)}${seen(c)}</div>`;
+
+const home = () => shell("/", "Integrata: software for work that runs on rules", "Integrata builds business software with compliance rules, AI document reading, approvals and accounting built in, for companies in India, Hong Kong and the GCC.", `
+<section class="hero"><div class="w open"><div><h1>Software for work that runs on rules</h1><p class="intro">Filings, supplier checks, quotations, tax and accounts all follow rules, and mistakes are costly. We build software that knows those rules, lets AI do the reading, and leaves the decisions to your people.</p><div class="acts"><a class="btn" href="#capabilities">See what we can do</a><a class="link" href="mailto:${MAIL}">Talk to us</a></div></div>
+<div class="flow"><h2>How work moves through our software</h2><ol>${FLOW.map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join("")}</ol></div></div></section>
+<section class="facts" aria-label="About Integrata"><div class="w"><dl>${FACTS.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl></div></section>
+<section id="capabilities"><div class="w"><h2>What we can do</h2><p class="intro">Six strengths behind our products. Each one is working today in products you can try.</p>${CAPS.filter((c) => c.img).map((c) => `<article class="cap">${capText(c)}<div class="pic"><img src="/img/${c.img}.webp" ${size(c.img!)} alt="${c.alt}" loading="lazy"></div></article>`).join("")}<div class="more">${CAPS.filter((c) => !c.img).map(capText).join("")}</div><p class="note">Real screens with sample data. The companies and people shown are made up.</p></div></section>
+<section class="hero" id="products"><div class="w"><h2>Our products</h2><p class="intro">Choose what you do, and see what we take off your desk.</p>
 <div class="pick"><div class="tabs" role="tablist" aria-label="What you do">${P.map((p, i) => `<button role="tab" id="t-${p.slug}" aria-controls="p-${p.slug}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${p.tab}</button>`).join("")}</div>
-<div>${P.map((p, i) => `<div class="pane" role="tabpanel" id="p-${p.slug}" aria-labelledby="t-${p.slug}"${i ? " hidden" : ""}><div><p class="nm">${p.name}</p><h2>${p.line}</h2>${ticks(p.points)}<div class="acts">${tryIt(p.trial)}<a class="link" href="/${p.slug}">See ${p.name}</a></div></div>${close(p, !i)}</div>`).join("")}</div></div></div></section>
-<section><div class="w"><h2>What changes in your office</h2><div class="chg">${P.filter((p) => p.change).map((p) => `<article><h3><a href="/${p.slug}">${p.tab}</a></h3><div><h4>Today</h4><p>${p.change![0]}</p></div><div><h4>With ${p.name}</h4><p class="aft">${p.change![1]}</p></div></article>`).join("")}</div></div></section>
-<section class="sky" id="products"><div class="w"><h2>All our products</h2><p class="intro">Every one has a free trial.</p><ul class="list">${P.map((p) => `<li><h3>${p.name}</h3><p><b>${p.line}</b><span>${p.who}</span></p><div class="acts"><a class="link" href="/${p.slug}">See ${p.name}</a><a class="link" href="${p.trial}">Start a free trial</a><a class="link" href="${p.app}">Sign in</a></div></li>`).join("")}</ul></div></section>
-<section><div class="w"><h2>AI does the reading. Your people decide.</h2><div class="rules">${RULES.slice(0, 4).map(([t, d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join("")}</div></div></section>
-<section style="padding-top:0"><div class="w"><h2>How to start</h2><ol class="steps"><li><h3>Choose your product</h3><p>Pick the one that matches your work and start its free trial.</p></li><li><h3>Try it on real work</h3><p>Put one of your own cases through it, such as a client, a supplier or a shipment.</p></li><li><h3>Bring in your team</h3><p>Add your people and give each one a role.</p></li></ol></div></section>
+<div>${P.map((p, i) => `<div class="pane" role="tabpanel" id="p-${p.slug}" aria-labelledby="t-${p.slug}"${i ? " hidden" : ""}><div><p class="nm">${p.name}</p><h3>${p.line}</h3>${ticks(p.points)}<div class="acts">${tryIt(p.trial)}<a class="link" href="/${p.slug}">See ${p.name}</a></div></div>${close(p)}</div>`).join("")}</div></div></div></section>
+<section><div class="w"><h2>Built by people who have done the work</h2><p class="intro">Between them, our founders have built software, run delivery teams and owned businesses in India and the Gulf.</p><div class="duo">${TEAM.map((t) => `<div><h3>${t.name}</h3><p>${t.line}</p></div>`).join("")}</div><a class="link" href="/company">Meet the founders</a></div></section>
 <script>{const T=[...document.querySelectorAll('[role=tab]')],go=(t,f)=>{T.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(f)t.focus()};T.forEach((t,i)=>{t.onclick=()=>go(t);t.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go(T[(i+d+T.length)%T.length],1)}}})}</script>`);
 
 const RULES: [string, string][] = [
@@ -209,8 +267,7 @@ const RULES: [string, string][] = [
 const product = (p: Product) => shell(`/${p.slug}`, `${p.name}: ${p.line} | Integrata`, p.lead, `
 <section class="hero"><div class="w lead"><p class="who">${p.name}. ${p.who}</p><h1>${p.line}</h1><p class="intro">${p.lead}</p><div class="acts">${tryIt(p.trial)}<a class="link" href="${p.app}">Sign in</a></div>${shot(p, 1, true)}</div></section>
 <section><div class="w"><h2>What ${p.name} does</h2><div class="feats">${p.groups.map(([t, xs]) => `<div><h3>${t}</h3><ul>${xs.map((x) => `<li>${x}</li>`).join("")}</ul></div>`).join("")}</div></div></section>
-<section class="inside"><div class="w"><h2>A closer look</h2><div class="two-up">${shot(p, 2)}${shot(p, 3)}</div><p class="note">Real screens with sample data. The companies and people shown are made up.</p></div></section>
-<section class="sky"><div class="w"><h2>Also from Integrata</h2><ul class="list">${P.filter((o) => o !== p).slice(0, 3).map((o) => `<li><h3>${o.name}</h3><p><b>${o.line}</b><span>${o.who}</span></p><a class="link" href="/${o.slug}">See ${o.name}</a></li>`).join("")}</ul></div></section>`, p.trial);
+<section class="inside"><div class="w"><h2>A closer look</h2><div class="two-up">${shot(p, 2)}${shot(p, 3)}</div><p class="note">Real screens with sample data. The companies and people shown are made up.</p></div></section>`, p.trial);
 
 type Person = { name: string; key: string; role: string; line: string; bio: string[]; li: string };
 const TEAM: Person[] = [
